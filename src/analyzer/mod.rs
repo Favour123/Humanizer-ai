@@ -101,6 +101,16 @@ fn build_suggestions(
         ));
     }
 
+    if readability.word_count >= 150
+        && readability.mattr_100 > 0.76
+        && matches!(context, WritingContext::Academic | WritingContext::Research)
+    {
+        suggestions.push(format!(
+            "High windowed lexical diversity (MATTR-100 = {:.2}, typical authentic academic range 0.67–0.72); avoid artificially rotating synonyms when repeating core domain terms is clearer.",
+            readability.mattr_100
+        ));
+    }
+
     // Deduplicate pattern-level suggestions.
     for p in patterns {
         if !suggestions.contains(&p.suggestion) {

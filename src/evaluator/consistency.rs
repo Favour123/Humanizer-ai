@@ -13,17 +13,19 @@ pub fn score_structure_and_consistency(
     // 1. Repetition score (100 = no mechanical repetition).
     let repetition_score = ((1.0 - repetition.repetition_index) * 100.0).clamp(0.0, 100.0);
 
-    // 2. Sentence variety score based on coefficient of variation.
+    // 2. Sentence variety score calibrated against empirical human academic prose (CV ~0.50–0.60).
     let sentence_variety_score = if structure.sentence_lengths.len() < 3 {
         85.0
     } else {
         let cv = structure.variation_coefficient;
-        if cv >= 0.30 && cv <= 0.85 {
-            95.0
+        if (0.42..=0.85).contains(&cv) && structure.max_uniform_streak < 4 {
+            96.0
+        } else if cv >= 0.30 && structure.max_uniform_streak < 4 {
+            86.0
         } else if cv >= 0.22 {
-            80.0
+            72.0
         } else {
-            (55.0 + cv * 100.0).clamp(35.0, 78.0)
+            (48.0 + cv * 100.0).clamp(30.0, 70.0)
         }
     };
 

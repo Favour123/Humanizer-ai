@@ -132,4 +132,5 @@ urban (39.2%) and rural (37.5%) residents, indicating a narrower geographic gap 
         "Direct empirical reporting should not trigger discourse flags, got: {:?}",
         clean_report.patterns
     );
+    assert!(clean_report.readability.mattr_100 > 0.0 && clean_report.readability.mattr_100 <= 1.0);
 }

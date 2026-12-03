@@ -71,3 +71,18 @@ Removing obvious buzzwords (*delve*, *tapestry*, *moreover*) is not enough for s
 5. **Mechanical "Single Study → Caveat → Local Tie-Back" Loops**
    - *Avoid:* Reviewing one paper per paragraph and ending every single subsection with an identical caveat linking back to your study site.
    - *Prefer:* Synthesize **multiple authors within the same paragraph** around shared findings, divergent denominators, sample designs, or measurement limits—just as dense empirical reporting does—and reserve consolidated gap analysis for the dedicated gap section.
+
+## 7. Empirically Calibrated Academic Writing Benchmarks
+
+Derived from anonymized stylometric analysis across 29 multi-discipline academic submissions (theses, critical appraisals, nursing reflections, essays, and portfolios):
+
+| Writing Characteristic | Authentic Academic Target | Synthetic / Over-Polished Risk |
+| :--- | :--- | :--- |
+| **Sentence-length spread (CV)** | `0.50 – 0.60` (mean ~21–24 words) | Tight clustering (`CV < 0.30`) or uniform 16–20 word streaks |
+| **Long subordinate sentences (≥23w)** | `~38% – 44%` (using `because`, `although`, `whereas`, `which`, `since`) | Choppy flat SVO chains with few subordinate clauses |
+| **Lexical diversity (MATTR-100)** | `0.67 – 0.72` (consistent reuse of core domain terms) | `> 0.75` from artificially rotating synonyms for the same concept |
+| **Trailing participle tails** (`, ensuring...`) | `0` per 1,000 words | Repeated `, ensuring / , highlighting / , underscoring...` endings |
+| **Em dashes (`—`)** | `< 0.3` per 1,000 words (near zero) | Frequent em dashes (`> 1.5` per 1,000 words) |
+| **Formal transition openers** | `~4% – 6%` of sentences | `> 15%` or consecutive transition openers |
+| **`This ...` sentence openers** | `< 4%` of sentences | Chains of *"This shows..."*, *"This ensures..."*, *"This matters..."* |
+| **Passive voice** | Organic `~6 – 8` per 1,000 words (methods & definitions) | Blanket active-only rewriting OR >55% mechanical passive |

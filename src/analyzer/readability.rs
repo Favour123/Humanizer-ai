@@ -20,6 +20,8 @@ pub struct ReadabilityMetrics {
     pub coleman_liau_index: f64,
     /// Type-Token Ratio (unique words / total words).
     pub lexical_diversity: f64,
+    /// Moving-Average Type-Token Ratio over 100-word windows (length-independent lexical diversity).
+    pub mattr_100: f64,
     /// Fraction of words with >= 3 syllables.
     pub complex_word_ratio: f64,
     pub complex_words: Vec<String>,
@@ -44,6 +46,7 @@ pub fn compute_readability(text: &str) -> ReadabilityMetrics {
             flesch_kincaid_grade: 0.0,
             coleman_liau_index: 0.0,
             lexical_diversity: 0.0,
+            mattr_100: 0.0,
             complex_word_ratio: 0.0,
             complex_words: Vec::new(),
         };
@@ -84,6 +87,8 @@ pub fn compute_readability(text: &str) -> ReadabilityMetrics {
     let mut complex_words: Vec<String> = complex_set.into_iter().collect();
     complex_words.sort();
 
+    let mattr_100 = compute_mattr_100(&words);
+
     ReadabilityMetrics {
         word_count,
         sentence_count: sentences.len(),
@@ -95,9 +100,31 @@ pub fn compute_readability(text: &str) -> ReadabilityMetrics {
         flesch_kincaid_grade: round2(fk_grade),
         coleman_liau_index: round2(cli),
         lexical_diversity: round2(unique_words.len() as f64 / w_f),
+        mattr_100: round2(mattr_100),
         complex_word_ratio: round2(complex_count as f64 / w_f),
         complex_words,
     }
+}
+
+/// Compute length-independent Moving-Average Type-Token Ratio across 100-word windows.
+fn compute_mattr_100(words: &[crate::linguistic::tokenizer::Token]) -> f64 {
+    if words.is_empty() {
+        return 0.0;
+    }
+    if words.len() < 100 {
+        let uniq: HashSet<&str> = words.iter().map(|w| w.lower.as_str()).collect();
+        return uniq.len() as f64 / words.len() as f64;
+    }
+    let mut sum = 0.0;
+    let mut count = 0usize;
+    let mut i = 0usize;
+    while i + 100 <= words.len() {
+        let uniq: HashSet<&str> = words[i..i + 100].iter().map(|w| w.lower.as_str()).collect();
+        sum += uniq.len() as f64 / 100.0;
+        count += 1;
+        i += 25;
+    }
+    if count == 0 { 0.0 } else { sum / count as f64 }
 }
 
 /// Heuristic English syllable estimator.

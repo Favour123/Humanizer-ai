@@ -71,8 +71,8 @@ impl WritingContext {
                 allow_first_person: Some(false),
                 prefer_active_voice: Some(false),
                 preserve_domain_precision: Some(true),
-                target_avg_sentence_len: Some((15.0, 26.0)),
-                max_em_dashes_per_100_words: Some(0.5),
+                target_avg_sentence_len: Some((15.0, 28.0)),
+                max_em_dashes_per_100_words: Some(0.15),
             },
             WritingContext::TechnicalDocs => ContextProfile {
                 expand_contractions: Some(false),
