@@ -101,3 +101,35 @@ By doing so, reliability plays a crucial role in keeping teams confident today."
     assert!(report.sentence_structure.max_uniform_streak >= 4);
     assert!(report.sentence_structure.monotonous_rhythm);
 }
+
+#[test]
+fn detects_clean_llm_academic_discourse_patterns_without_flagging_empirical_reporting() {
+    let cfg = HumanizerConfig::default();
+
+    let clean_llm_academic = "\
+The model suits this study for two reasons. First, constraints seldom sit at a single level. \
+Second, facilitators can be examined alongside barriers. A caution is needed, however. \
+This matters here because insufficient activity is far from rare in the population. \
+None of this evidence comes from local clinics, and none of it asks whether barriers differ by sex.";
+
+    let flagged = analyze_text(clean_llm_academic, WritingContext::Academic, &cfg);
+    let categories: Vec<PatternCategory> = flagged.patterns.iter().map(|p| p.category).collect();
+
+    assert!(categories.contains(&PatternCategory::EnumeratedSignposting));
+    assert!(categories.contains(&PatternCategory::AphoristicEditorialTone));
+    assert!(categories.contains(&PatternCategory::SelfReferentialMetaNarration));
+
+    // Direct, matter-of-fact empirical synthesis (like unflagged Turnitin blocks) should remain clean.
+    let empirical = "\
+In a nationwide survey sampling 3,782 adults across six geopolitical zones between 2017 and 2018, \
+Odili et al. (2020) reported an age-standardised hypertension prevalence of 38.1%, ranging from \
+20.9% in the North-Central zone to 52.8% in the South-East zone. Prevalence was comparable between \
+urban (39.2%) and rural (37.5%) residents, indicating a narrower geographic gap than earlier regional studies found.";
+
+    let clean_report = analyze_text(empirical, WritingContext::Academic, &cfg);
+    assert!(
+        clean_report.patterns.is_empty(),
+        "Direct empirical reporting should not trigger discourse flags, got: {:?}",
+        clean_report.patterns
+    );
+}

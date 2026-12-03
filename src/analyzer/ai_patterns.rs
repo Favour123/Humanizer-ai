@@ -1,6 +1,6 @@
 use crate::config::{HumanizerConfig, WritingContext};
 use crate::linguistic::morphology::is_past_participle;
-use crate::linguistic::sentences::{count_words, split_sentences};
+use crate::linguistic::sentences::{count_words, split_paragraphs, split_sentences};
 use crate::linguistic::tokenizer::word_tokens;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
@@ -28,6 +28,9 @@ pub enum PatternCategory {
     RepeatedParagraphStructure,
     ParticipleTailing,
     ParagraphWrapUp,
+    EnumeratedSignposting,
+    AphoristicEditorialTone,
+    SelfReferentialMetaNarration,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -133,6 +136,27 @@ const PHRASE_RULES: &[PhraseRule] = &[
         pattern: r"(?i)\b(this ensures that|this highlights (?:the|how)|this underscores (?:the|how)|this demonstrates the importance of|by doing so,|ultimately, this|at its core,|plays a (?:crucial|pivotal|vital|key) role in|serves as a (?:vital|crucial|key|powerful) )\b",
         message: "Formulaic summary wrap-up or abstract framing phrase.",
         suggestion: "Cut the meta-summary and let the concrete facts or argument stand on their own.",
+    },
+    PhraseRule {
+        category: PatternCategory::EnumeratedSignposting,
+        severity: Severity::Medium,
+        pattern: r"(?i)\b(it has (?:two|three|four|five) parts\.|suits this study for (?:two|three|four) reasons\.|(?:two|three|four|five) points stand out from the literature\.|the first clarifies|the second sets out|the third reviews)\b",
+        message: "Enumerated 'tour-guide' roadmap framing in running prose.",
+        suggestion: "Replace ordinal signposting ('First... Second... Third...') with integrated thematic synthesis.",
+    },
+    PhraseRule {
+        category: PatternCategory::AphoristicEditorialTone,
+        severity: Severity::Medium,
+        pattern: r"(?i)\b(a caution is needed,\s*however\.|not simple mirror images\.|is a narrower idea\.|far from rare\b|different routes to the same outcome\b|would miss this\.|none of this [^.!?;]{3,60},\s*and none of it\b)",
+        message: "Aphoristic essay cadence, litotes, or symmetrical rhetorical phrasing typical of polished LLM prose.",
+        suggestion: "Express the distinction or empirical limit directly in conventional scholarly prose without rhetorical mic-drops or symmetrical echoes.",
+    },
+    PhraseRule {
+        category: PatternCategory::SelfReferentialMetaNarration,
+        severity: Severity::Medium,
+        pattern: r"(?i)\b(this matters here because|where this chapter reports|this study adopts that broader meaning|that leaves open the question this study raises|these estimates should be read with some caution|the present study responds to these gaps by|shows how the levels are applied in this study)\b",
+        message: "Self-referential chapter or study meta-narration.",
+        suggestion: "State the methodological choice, operational definition, or gap directly instead of narrating what the chapter does.",
     },
 ];
 
@@ -318,6 +342,28 @@ pub fn detect_patterns(
                     threshold * 100.0
                 ),
                 suggestion: "Prefer active voice where identifying the actor makes the sentence clearer.".to_string(),
+            });
+        }
+    }
+
+    // 7. Structural check for enumerated ordinal chains ("First, ... Second, ...") inside a single prose paragraph.
+    for para in split_paragraphs(text) {
+        let lower = para.to_ascii_lowercase();
+        let has_first = lower.contains("first, ") || lower.starts_with("first,");
+        let has_second = lower.contains("second, ");
+        if has_first && has_second {
+            let has_third = lower.contains("third, ");
+            let label = if has_third {
+                "First, ... Second, ... Third, ..."
+            } else {
+                "First, ... Second, ..."
+            };
+            findings.push(PatternFinding {
+                category: PatternCategory::EnumeratedSignposting,
+                severity: Severity::Medium,
+                matched_text: label.to_string(),
+                message: "Inline ordinal enumeration inside a single prose paragraph creates a formulaic roadmap cadence.".to_string(),
+                suggestion: "Weave the points into connected prose without numbered 'First, ... Second, ...' signposts.".to_string(),
             });
         }
     }

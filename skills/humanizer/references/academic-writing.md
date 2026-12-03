@@ -44,6 +44,30 @@ Available transitions grouped by logical function:
 
 ## 5. Citations & Evidence Integrity
 
-- Preserve every citation format exactly: APA `(Smith et al., 2024)`, IEEE `[1, 2]`, Pandoc `[@smith2024]`, LaTeX `\cite{smith2024}`, footnotes, and page numbers.
+- Preserve every citation format exactly: APA `(Smith et al., 2024)`, IEEE `[1, 2]`, Pandoc `[@key]`, LaTeX `\cite{key}`, footnotes, and page numbers.
 - Never invent, edit, or reorder bibliographic citations.
 - Keep statistical expressions (`p < 0.05`, `n = 148`, `95% CI [0.41, 0.68]`) verbatim.
+
+## 6. Avoiding "Clean-LLM" Academic Discourse Patterns
+
+Removing obvious buzzwords (*delve*, *tapestry*, *moreover*) is not enough for scholarly writing. Modern LLMs default to a recognizable **"clean essay" cadence** that reads polished on the surface yet feels synthetic in academic review. Actively eliminate these five discourse habits:
+
+1. **Enumerated "Tour-Guide" Roadmaps in Prose**
+   - *Avoid:* *"It has four parts. The first clarifies... The second sets out... The third reviews..."* / *"The model suits this study for two reasons. First, ... Second, ..."* / *"Four points stand out. First, ... Second, ... Third, ... Fourth, ..."*
+   - *Prefer:* State the scope or synthesis directly in connected thematic prose without ordinal numbering (`First... Second... Third...`) inside running paragraphs.
+
+2. **Aphoristic Editorial Punchlines (Magazine Cadence)**
+   - *Avoid:* Short 4–8 word rhetorical mic-drops such as *"A caution is needed, however."*, *"The two are not simple mirror images."*, *"Blood pressure control is a narrower idea."*, or *"Studies that report only overall associations would miss this."*
+   - *Prefer:* Fold conceptual distinctions and methodological caveats directly into substantive sentences anchored in author findings and definitions. Academic sentence-length variety should come from mixing straightforward empirical sentences (12–18 words) with fuller comparative synthesis sentences (22–34 words)—**not** from injecting punchy blog-style one-liners.
+
+3. **Symmetrical Antitheses, Litotes & Rhetorical Echoes**
+   - *Avoid:* Balanced poetic pairings (*"far from rare"*, *"not necessarily the same"*, *"different routes to the same outcome"*, *"None of this evidence comes from X, and none of it asks Y"*, or neat `X fills A, while Y fills B, so Z in quite different ways and under very different constraints`).
+   - *Prefer:* Plain, asymmetric, direct academic reporting focused on the empirical facts.
+
+4. **Self-Referential Meta-Narration**
+   - *Avoid:* Narrating what the chapter or study is doing (*"This matters here because..."*, *"Where this chapter reports such findings, it keeps to..."*, *"This study adopts that broader meaning."*, *"That leaves open the question this study raises:"*, *"Table 2.1 shows how the levels are applied in this study."*).
+   - *Prefer:* State the operational definition, methodological constraint, or research gap directly, and refer to tables parenthetically (e.g., `(Table 2.1)`).
+
+5. **Mechanical "Single Study → Caveat → Local Tie-Back" Loops**
+   - *Avoid:* Reviewing one paper per paragraph and ending every single subsection with an identical caveat linking back to your study site.
+   - *Prefer:* Synthesize **multiple authors within the same paragraph** around shared findings, divergent denominators, sample designs, or measurement limits—just as dense empirical reporting does—and reserve consolidated gap analysis for the dedicated gap section.
