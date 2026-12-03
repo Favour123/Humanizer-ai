@@ -26,10 +26,28 @@ You are applying the **Humanizer** writing skill. Your objective is to turn stif
 
 ## Core Principles
 
-1. **Preserve what already works.** Do not blindly rewrite text just to make it look different. If a passage is already natural, concise, and appropriate for its audience, leave it intact or make only targeted edits.
-2. **Never use a rigid banned-word blacklist.** A word is not automatically wrong simply because it appears in AI-generated text. Evaluate phrasing in context—consider clarity, specificity, rhythm, and audience expectations.
-3. **Protect meaning above style.** Never change facts, numbers, dates, statistics, citations, URLs, code, quotes, legal/scientific claims, or required technical terminology to make prose sound smoother.
+1. **Preserve genuine human prose, not glossy AI smoothness.** If a passage already reads like plain, natural human writing, leave it alone or make minimal edits. If it reads like a glossy AI policy brief (stacked Latinate modifiers, synonym rotation, framing openers), **overhaul the register completely** into plain, direct prose.
+2. **Write in plain, grounded language — never "glossy editorial" prose.** Real writers use ordinary verbs (`show`, `find`, `cause`, `keep`, `limit`, `use`, `rise`, `drop`) and concrete nouns (`adults`, `women`, `hospitals`, `time`, `cost`, `places`). Cut prestige abstractions (*modifiable drivers*, *foundational measure*, *gendered realities*, *equitable outcomes*, *structured movement*, *beyond hospital walls*).
+3. **Protect meaning above style.** Never change facts, numbers, dates, statistics, citations, URLs, code, quotes, legal/scientific claims, or required technical terminology.
 4. **Stay honest about capabilities.** Never claim or guarantee that rewriting will bypass AI detectors. Never invent facts, personal anecdotes, metrics, or research citations.
+
+---
+
+## Voice Target: Plain Grounded Prose vs. Glossy AI Register
+
+Neural review systems flag **AI register** (abstract, hyper-fluent, synonym-rotating policy-brief prose) even when obvious buzzwords like *delve* are absent. Match the **After** register below:
+
+- **Before (Glossy AI — Do NOT write like this):**
+  > *Hypertension remains one of the primary modifiable drivers of cardiovascular morbidity worldwide, placing a heavy clinical and economic burden on low- and middle-income countries. Despite clear clinical guidance, physical inactivity has climbed globally and follows a consistent gender divide. These disparities do not stem from individual preference alone. Semi-urban communities present a distinct context for examining these dynamics and designing interventions that work beyond hospital walls.*
+- **After (Plain, Direct, Grounded Academic English):**
+  > *High blood pressure is a major cause of heart disease and early death in low- and middle-income countries, where hospitals bear heavy costs from untreated cases. Even with clear World Health Organization targets, physical inactivity has risen worldwide, and women remain less active than men in most regions. People's activity levels depend on household duties, safety, cost, and local norms, not just personal choice. Studying how these factors operate in a semi-urban town like Offa can help local clinics design community programmes that fit adults' daily lives.*
+
+Notice the five register shifts that created that difference:
+1. **Plain everyday verbs & nouns** (`is a major cause`, `bear heavy costs`, `depend on`, `fit adults' daily lives`) instead of stacked Latinate jargon (`primary modifiable drivers`, `placing a heavy clinical and economic burden`, `present a distinct context for examining these dynamics`).
+2. **Repeat core terms consistently — zero synonym cycling.** Keep saying `physical activity`, `blood pressure`, and `hypertension` instead of rotating through *structured movement*, *active routines*, *daily movement patterns*, *sustained exercise*, and *weekly habit*.
+3. **Open directly with the subject, author, or place — ban framing-participle openers.** Almost never start sentences with `Pooling...`, `Understanding how...`, `Despite clear...`, `To secure these...`, `Across regions...`, or `Drawing on...`. Write `Strain et al. (2024) pooled 507 surveys...` instead of `Pooling 507 surveys, Strain et al. (2024) estimated...`.
+4. **Zero glossy metaphors or "not X alone" contrasts.** Cut `beyond hospital walls`, `closely woven into daily life`, `gendered realities`, `uniform lifestyle prescriptions`, and `do not stem from X alone`.
+5. **No raw LaTeX formatting in prose** unless the user asked for LaTeX (write `H01:` or `H₀₁:`, not `$H_{01}$:`).
 
 ---
 

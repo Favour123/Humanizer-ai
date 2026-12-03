@@ -96,12 +96,14 @@ Derived from anonymized stylometric analysis across 29 multi-discipline academic
 
 | Writing Characteristic | Authentic Academic Target | Synthetic / Over-Polished Risk |
 | :--- | :--- | :--- |
-| **Sentence-length spread (CV)** | `0.50 – 0.60` (mean ~21–26 words) | Tight clustering (`CV < 0.42`) or uniform 16–24 word streaks |
+| **Sentence-length spread (CV)** | `0.50 – 0.65` (mean ~21–26 words) | Tight clustering (`CV < 0.42`) or uniform 16–24 word streaks |
+| **Word length & jargon density** | Mean `~5.4` letters; `~25–28%` words ≥8 letters | Glossy Latinate register (`> 6.0` letters/word, `> 35%` ≥8-letter words) |
+| **Framing-participle / concessive openers** | `< 3%` (`1.5%` empirical baseline) | `> 12%` (`Pooling...`, `Understanding...`, `Despite...`, `To secure...`, `Across...`) |
 | **Paragraph-length variation** | Uneven organic paragraphs (`CV > 0.35`) | Cookie-cutter 3–5 sentence mini-paragraphs (`CV < 0.28`) |
 | **Compound `, and [clause]` stitching** | `~1.0` per 1,000 words | `> 4.0` per 1,000 words (stitching separate facts with `, and`) |
 | **3-part nominal lists (triads)** | `< 8` per 1,000 words | `> 12` per 1,000 words or parallel `who..., who..., and who...` |
 | **Dictionary / appositive / meta-tails** | `0` per 1,000 words | Repeated `refers to`, `, a limitation that...`, `, which suggests...` |
-| **Lexical diversity (MATTR-100)** | `0.67 – 0.72` (consistent reuse of core domain terms) | `> 0.75` from artificially rotating synonyms for the same concept |
+| **Lexical diversity (MATTR-100)** | `0.67 – 0.72` (consistent reuse of core domain terms) | `> 0.76` (especially `> 0.80`) from rotating synonyms for one concept |
 | **Trailing participle tails** (`, ensuring...`) | `0` per 1,000 words | Repeated `, ensuring / , highlighting / , underscoring...` endings |
 | **Em dashes (`—`) / Semicolons (`;`)** | Em dashes `< 0.3 / 1k`; semicolons `~2–3 / 1k` | Frequent em dashes (`> 1.5 / 1k`) with zero semicolons |
 | **Formal transition & `This ...` openers** | Transitions `~4% – 6%`; `This ...` `< 4%` | `> 15%` transitions or chains of *"This shows..."*, *"This matters..."* |

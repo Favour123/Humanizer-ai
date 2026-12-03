@@ -1,4 +1,4 @@
-use crate::config::{HumanizerConfig, WritingContext};
+﻿use crate::config::{HumanizerConfig, WritingContext};
 use crate::linguistic::morphology::is_past_participle;
 use crate::linguistic::sentences::{count_words, split_paragraphs, split_sentences};
 use crate::linguistic::tokenizer::word_tokens;
@@ -34,6 +34,8 @@ pub enum PatternCategory {
     CompoundAndStitching,
     EditorialAppositiveOrTail,
     TextbookDefinitionTemplate,
+    GlossyPolicyRegister,
+    FramingParticipleOpeners,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -168,6 +170,13 @@ const PHRASE_RULES: &[PhraseRule] = &[
         message: "Clean-LLM editorial appositive, abstract commentary tail, or triple-parallel anaphora detected.",
         suggestion: "State the empirical limit or finding plainly without stepping back to label its significance or using rhetorical parallelism.",
     },
+    PhraseRule {
+        category: PatternCategory::GlossyPolicyRegister,
+        severity: Severity::Medium,
+        pattern: r"(?i)\b(remains one of the (?:primary|leading|major) (?:modifiable )?drivers|placing a heavy [^.!?;]{3,40} burden on|do not stem from [^.!?;]{3,35} alone\.|present a distinct context for examining|work beyond hospital walls|closely woven into daily life|gendered realities|fail to produce equitable outcomes|uniform lifestyle prescriptions|clinically meaningful reductions|foundational non-pharmacological)\b",
+        message: "Glossy RLHF policy-brief phrasing detected (strongly associated with AI-generated register).",
+        suggestion: "Rewrite in plain, grounded academic English using ordinary verbs and concrete nouns instead of prestige abstractions.",
+    },
 ];
 
 static COMPILED_RULES: LazyLock<Vec<(&'static PhraseRule, Regex)>> = LazyLock::new(|| {
@@ -190,6 +199,10 @@ static RE_COMPOUND_AND_STITCH: LazyLock<Regex> = LazyLock::new(|| {
 
 static RE_TEXTBOOK_TEMPLATE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)\b(?:refers to|is treated as|is expected to)\b").unwrap()
+});
+
+static RE_FRAMING_OPENER: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^(?:Pooling|Understanding|Drawing|Building|Examining|Recognizing|Addressing|Despite|Across|Without|To secure|Although|While)\b").unwrap()
 });
 
 static RE_BOLD_SPAN: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\*\*[^*\n]{2,60}\*\*").unwrap());
@@ -457,6 +470,45 @@ pub fn detect_patterns(
                 ),
                 message: "Uniform 3-5 sentence mini-paragraphs create a predictable AI template rhythm.".to_string(),
                 suggestion: "Vary paragraph lengths substantially by merging tightly related points into fuller analytical synthesis paragraphs alongside shorter focused ones.".to_string(),
+            });
+        }
+    }
+
+    // 11. Framing-participle / concessive sentence openers (empirical baseline ~1.5% vs >20% in glossy LLM prose).
+    if sentences.len() >= 8 {
+        let frame_count = sentences
+            .iter()
+            .filter(|s| RE_FRAMING_OPENER.is_match(s.text.trim_start()))
+            .count();
+        let frame_pct = (frame_count as f64) * 100.0 / (sentences.len() as f64);
+        if frame_count >= 3 && frame_pct >= 12.0 {
+            findings.push(PatternFinding {
+                category: PatternCategory::FramingParticipleOpeners,
+                severity: Severity::Medium,
+                matched_text: format!(
+                    "{frame_count}/{} sentences ({frame_pct:.1}%) start with framing participles or concessive clauses",
+                    sentences.len()
+                ),
+                message: "High rate of framing-participle/concessive openers ('Pooling...', 'Despite...', 'Understanding...', 'Across...') signals glossy AI essay cadence.".to_string(),
+                suggestion: "Open most sentences directly with the concrete subject, author, population, or location.".to_string(),
+            });
+        }
+    }
+
+    // 12. Glossy Latinate word-length density (authentic academic baseline ~5.4 letters, ~26% >=8 letters).
+    let tokens = word_tokens(text);
+    if tokens.len() >= 120 {
+        let avg_len = tokens.iter().map(|t| t.lower.len() as f64).sum::<f64>() / tokens.len() as f64;
+        let long_pct = tokens.iter().filter(|t| t.lower.len() >= 8).count() as f64 * 100.0 / tokens.len() as f64;
+        if avg_len >= 5.95 && long_pct >= 34.0 {
+            findings.push(PatternFinding {
+                category: PatternCategory::GlossyPolicyRegister,
+                severity: Severity::Medium,
+                matched_text: format!(
+                    "mean word length {avg_len:.2} chars; {long_pct:.1}% words >=8 letters"
+                ),
+                message: "Dense abstract/Latinate register exceeds authentic plain academic baseline (~5.4 chars, ~26% long words).".to_string(),
+                suggestion: "Replace stacked Latinate modifiers and prestige abstractions with ordinary verbs and concrete domain nouns.".to_string(),
             });
         }
     }

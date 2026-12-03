@@ -153,3 +153,24 @@ Age is treated as a covariate. Exposure is expected to shape participation, and 
     assert!(categories.contains(&PatternCategory::TextbookDefinitionTemplate));
     assert!(categories.contains(&PatternCategory::ForcedTriad));
 }
+
+#[test]
+fn detects_glossy_policy_register_and_framing_openers() {
+    let cfg = HumanizerConfig::default();
+
+    let glossy = "\
+Hypertension remains one of the primary modifiable drivers of cardiovascular morbidity, placing a heavy clinical and economic burden on low-income countries. \
+Despite clear clinical guidance, inactivity has risen steadily. \
+Pooling 507 surveys across 163 countries, researchers estimated rising prevalence. \
+Across regions, disparities persisted among women and older adults. \
+These disparities do not stem from individual preference alone. \
+Understanding how norms operate is necessary to design interventions that work beyond hospital walls. \
+Semi-urban towns present a distinct context for examining these dynamics. \
+Without local evidence, uniform lifestyle prescriptions fail to produce equitable outcomes.";
+
+    let report = analyze_text(glossy, WritingContext::Academic, &cfg);
+    let categories: Vec<PatternCategory> = report.patterns.iter().map(|p| p.category).collect();
+
+    assert!(categories.contains(&PatternCategory::GlossyPolicyRegister));
+    assert!(categories.contains(&PatternCategory::FramingParticipleOpeners));
+}
