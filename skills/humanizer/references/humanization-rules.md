@@ -50,6 +50,9 @@ Evaluate these 16 patterns in context rather than blindly deleting individual wo
 14. **Unnecessary inline bold formatting**: Bolding routine phrases inside normal paragraphs or turning every bullet into **`**Concept:** Explanation`**.
 15. **Obvious meta-explanations**: *"Needless to say"*, *"It goes without saying"*, *"In other words, this simply means"*.
 16. **Redundant restatement**: Saying the same claim twice in adjacent sentences with slightly different synonyms.
+17. **Trailing participle consequence clauses**: Appending `, ensuring...`, `, highlighting...`, `, underscoring...`, `, fostering...`, `, showcasing...`, `, thereby enabling...` to the end of sentences → Break into two direct sentences or use a concrete finite verb.
+18. **Tidy paragraph wrap-up sentences**: Ending every paragraph with a bow (*"This ensures that..."*, *"Ultimately, this demonstrates..."*, *"By doing so, teams can..."*) → Cut the summary tail once the concrete point has landed.
+19. **Uniform paragraph & sentence-length symmetry**: 4+ consecutive sentences sitting within ±4 words of each other, or every paragraph matching the exact same 3-sentence "claim → elaboration → mini-summary" mold → Deliberately mix short (5–9 words) and longer (22–30 words) sentences and let paragraphs vary naturally in length.
 
 ## 4. When NOT to Rewrite
 

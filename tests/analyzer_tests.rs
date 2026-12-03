@@ -83,3 +83,21 @@ fn style_flags_disable_corresponding_pattern_checks() {
                 || p.category == PatternCategory::ChatbotFraming)
     );
 }
+
+#[test]
+fn detects_participle_tailing_paragraph_wrap_ups_and_uniform_streaks() {
+    let cfg = HumanizerConfig::default();
+    let sample = "\
+The team redesigned the deployment pipeline, ensuring smoother weekly releases across services. \
+Engineers also automated rollback checks, highlighting the value of repeatable testing steps. \
+This ensures that production incidents stay rare during peak customer traffic windows. \
+By doing so, reliability plays a crucial role in keeping teams confident today.";
+
+    let report = analyze_text(sample, WritingContext::Professional, &cfg);
+    let categories: Vec<PatternCategory> = report.patterns.iter().map(|p| p.category).collect();
+
+    assert!(categories.contains(&PatternCategory::ParticipleTailing));
+    assert!(categories.contains(&PatternCategory::ParagraphWrapUp));
+    assert!(report.sentence_structure.max_uniform_streak >= 4);
+    assert!(report.sentence_structure.monotonous_rhythm);
+}

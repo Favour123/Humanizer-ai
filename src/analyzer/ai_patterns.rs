@@ -26,6 +26,8 @@ pub enum PatternCategory {
     ObviousExplanation,
     RepetitiveSentenceOpening,
     RepeatedParagraphStructure,
+    ParticipleTailing,
+    ParagraphWrapUp,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -117,6 +119,20 @@ const PHRASE_RULES: &[PhraseRule] = &[
         pattern: r"(?i)\b(needless to say|it goes without saying|as everyone knows|as we all know|in other words, this simply means)\b",
         message: "Filler statement introducing obvious or redundant explanation.",
         suggestion: "Remove the meta-commentary and state the point plainly.",
+    },
+    PhraseRule {
+        category: PatternCategory::ParticipleTailing,
+        severity: Severity::Medium,
+        pattern: r"(?i),\s+(?:thereby\s+)?(?:ensuring|highlighting|underscoring|fostering|showcasing|reflecting|demonstrating|enabling|allowing|bolstering|reinforcing|solidifying|cementing|elevating)\s+[a-z]",
+        message: "Trailing present-participle consequence clause (', ensuring/highlighting/underscoring...') adds synthetic cadence.",
+        suggestion: "Split into two direct sentences or fold the result into a concrete main verb.",
+    },
+    PhraseRule {
+        category: PatternCategory::ParagraphWrapUp,
+        severity: Severity::Medium,
+        pattern: r"(?i)\b(this ensures that|this highlights (?:the|how)|this underscores (?:the|how)|this demonstrates the importance of|by doing so,|ultimately, this|at its core,|plays a (?:crucial|pivotal|vital|key) role in|serves as a (?:vital|crucial|key|powerful) )\b",
+        message: "Formulaic summary wrap-up or abstract framing phrase.",
+        suggestion: "Cut the meta-summary and let the concrete facts or argument stand on their own.",
     },
 ];
 

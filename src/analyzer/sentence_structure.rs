@@ -14,6 +14,8 @@ pub struct SentenceStructureReport {
     pub short_sentences: usize,  // <= 10 words
     pub medium_sentences: usize, // 11..=22 words
     pub long_sentences: usize,   // >= 23 words
+    /// Longest run of consecutive sentences whose lengths stay within ±4 words of each other.
+    pub max_uniform_streak: usize,
     pub monotonous_rhythm: bool,
 }
 
@@ -36,6 +38,7 @@ pub fn analyze_sentence_structure(text: &str) -> SentenceStructureReport {
             short_sentences: 0,
             medium_sentences: 0,
             long_sentences: 0,
+            max_uniform_streak: 0,
             monotonous_rhythm: false,
         };
     }
@@ -69,7 +72,19 @@ pub fn analyze_sentence_structure(text: &str) -> SentenceStructureReport {
         }
     }
 
-    let monotonous_rhythm = lengths.len() >= 4 && cv < 0.22;
+    // Detect consecutive uniform-length streaks (e.g., 4+ medium sentences in a row within ±4 words).
+    let mut max_uniform_streak = 1usize;
+    let mut current_streak = 1usize;
+    for win in lengths.windows(2) {
+        if win[0].abs_diff(win[1]) <= 4 {
+            current_streak += 1;
+            max_uniform_streak = max_uniform_streak.max(current_streak);
+        } else {
+            current_streak = 1;
+        }
+    }
+
+    let monotonous_rhythm = (lengths.len() >= 4 && cv < 0.25) || max_uniform_streak >= 4;
 
     SentenceStructureReport {
         sentence_lengths: lengths,
@@ -81,6 +96,7 @@ pub fn analyze_sentence_structure(text: &str) -> SentenceStructureReport {
         short_sentences: short,
         medium_sentences: medium,
         long_sentences: long,
+        max_uniform_streak,
         monotonous_rhythm,
     }
 }

@@ -59,13 +59,20 @@ Follow these steps in order whenever this skill activates:
 6. **Simplify complicated language.** Replace convoluted expressions with clear, direct wording while preserving domain terminology and formality.
    - *Example*: "Utilization of the aforementioned methodology facilitates the implementation of an effective operational framework." → "Using this method helps establish an effective way of working."
 7. **Lock down protected elements.** Verify every invariant in [skills/humanizer/references/semantic-preservation.md](skills/humanizer/references/semantic-preservation.md): names, dates, numbers, statistics, technical terms, citations, references, URLs, code blocks, inline code, math expressions, direct quotes, legal/scientific claims, and financial figures.
-8. **Rewrite naturally.**
+8. **Rewrite naturally (Pass 1 — Clarity & Voice).**
    - Vary sentence length and openings organically.
    - Use natural paragraph transitions driven by ideas rather than mechanical connector words.
    - Prefer active voice when it improves clarity; use passive voice where academically or technically appropriate.
    - Keep natural first-person voice when it fits the context.
    - Skip any edit whose semantic fidelity is uncertain.
-9. **Review the final output.** Re-read the full draft aloud in your head for flow, factual accuracy, tone consistency, and formatting integrity. Confirm no new filler, clichés, or hallucinations slipped in.
+9. **Run a Second-Pass Cadence & Structural Audit (Pass 2 — Removing Residual Synthetic Rhythm).**
+   Even clean rewrites can retain subtle mechanical cadence. Before finalizing, actively check and fix these five structural tells:
+   - **Break medium-length plateaus**: Never leave 4+ consecutive sentences at similar lengths (e.g., all 15–20 words). Pair crisp 5–9 word sentences with longer 22–30 word explanatory sentences.
+   - **Cut trailing participle tails**: Rewrite `, ensuring...`, `, highlighting...`, `, underscoring...`, `, fostering...`, `, showcasing...`, `, demonstrating...`, `, enabling...` into a direct main verb or a separate sentence.
+   - **Delete tidy paragraph mini-conclusions**: Remove redundant closing sentences that wrap up a paragraph with *"This ensures that..."*, *"Ultimately, this highlights..."*, or *"By doing so, ..."* when the point is already clear.
+   - **Strip leftover boundary glue**: Remove unnecessary sentence-initial *Additionally,*, *Notably,*, *Importantly,*, *Furthermore,*, *Moreover,* and let the ideas connect directly.
+   - **Vary clause architecture**: Avoid opening consecutive sentences with the same grammatical frame (`The X...`, `This approach...`, `It is...`). Reorder clauses where natural, use concrete verbs instead of abstract nouns (*plays a crucial role in* → *shapes*, *serves as a* → *is/acts as*), and vary paragraph lengths so paragraphs don't all look identically sized.
+   - Re-read the full draft aloud in your head to verify natural rhythm, factual accuracy, tone consistency, and formatting integrity.
 10. **Return the finished text cleanly.** Deliver the writing in the exact format requested (Markdown, plain text, email, LaTeX, etc.) without unnecessary preamble or chatbot closing chatter unless the user asked for notes or a diff.
 
 ---

@@ -244,6 +244,48 @@ const SIMPLIFICATION_RULES: &[SimplificationRule] = &[
         reason: "replace overused rhetorical phrasing",
         apply_in_academic: true,
     },
+    SimplificationRule {
+        pattern: r"(?i)\ba wide range of\b",
+        replacement: "many",
+        reason: "replace abstract filler quantifier",
+        apply_in_academic: true,
+    },
+    SimplificationRule {
+        pattern: r"(?i)\ba wide variety of\b",
+        replacement: "many",
+        reason: "replace abstract filler quantifier",
+        apply_in_academic: true,
+    },
+    SimplificationRule {
+        pattern: r"(?i)\bserves as a\b",
+        replacement: "acts as a",
+        reason: "replace stiff abstract copula",
+        apply_in_academic: false,
+    },
+    SimplificationRule {
+        pattern: r"(?i)\bplays a crucial role in\b",
+        replacement: "shapes",
+        reason: "replace abstract cliché with direct verb",
+        apply_in_academic: false,
+    },
+    SimplificationRule {
+        pattern: r"(?i)\bplays a pivotal role in\b",
+        replacement: "shapes",
+        reason: "replace abstract cliché with direct verb",
+        apply_in_academic: false,
+    },
+    SimplificationRule {
+        pattern: r"(?i)\bwhen it comes to\b",
+        replacement: "for",
+        reason: "remove conversational padding",
+        apply_in_academic: true,
+    },
+    SimplificationRule {
+        pattern: r"(?i)\bin terms of\b",
+        replacement: "for",
+        reason: "trim abstract prepositional filler",
+        apply_in_academic: false,
+    },
 ];
 
 static COMPILED_SIMPLIFICATIONS: LazyLock<Vec<(&'static SimplificationRule, Regex)>> =

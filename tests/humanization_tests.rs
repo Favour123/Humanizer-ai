@@ -60,3 +60,14 @@ fn all_13_writing_contexts_execute_cleanly() {
         assert!(outcome.output.contains("2026-05-01"));
     }
 }
+
+#[test]
+fn simplifies_subtle_abstract_filler_phrases() {
+    let cfg = HumanizerConfig::default();
+    let input = "When it comes to caching, Redis plays a crucial role in serving a wide range of requests.";
+    let outcome = humanize_text(input, WritingContext::Professional, &cfg).unwrap();
+
+    assert!(outcome.output.contains("For caching"));
+    assert!(outcome.output.contains("Redis shapes"));
+    assert!(outcome.output.contains("many requests"));
+}
