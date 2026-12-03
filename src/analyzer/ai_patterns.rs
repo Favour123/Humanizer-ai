@@ -31,6 +31,9 @@ pub enum PatternCategory {
     EnumeratedSignposting,
     AphoristicEditorialTone,
     SelfReferentialMetaNarration,
+    CompoundAndStitching,
+    EditorialAppositiveOrTail,
+    TextbookDefinitionTemplate,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -154,9 +157,16 @@ const PHRASE_RULES: &[PhraseRule] = &[
     PhraseRule {
         category: PatternCategory::SelfReferentialMetaNarration,
         severity: Severity::Medium,
-        pattern: r"(?i)\b(this matters here because|where this chapter reports|this study adopts that broader meaning|that leaves open the question this study raises|these estimates should be read with some caution|the present study responds to these gaps by|shows how the levels are applied in this study)\b",
+        pattern: r"(?i)\b(this matters here because|where this chapter reports|this study adopts that broader meaning|that leaves open the question this study raises|these estimates should be read with some caution|the present study responds to these gaps by|shows how the levels are applied in this study|applied to this study,|in the present study,\s+[^.!?;]{3,50}\btherefore mean)\b",
         message: "Self-referential chapter or study meta-narration.",
         suggestion: "State the methodological choice, operational definition, or gap directly instead of narrating what the chapter does.",
+    },
+    PhraseRule {
+        category: PatternCategory::EditorialAppositiveOrTail,
+        severity: Severity::Medium,
+        pattern: r"(?i)(,\s+a\s+(?:limitation|factor|distinction|pattern|trend|gap|challenge|finding|process|shift)\s+that\b|,\s+which\s+(?:suggests|indicates|reflects|shows|means)\s+that\b|,\s+which\s+are\s+the\s+stages\s+at\s+which\b|\bthe\s+distinction\s+matters\s+in\b|\bthe\s+burden\s+is\s+large\s+and\s+growing\b|\bwho\s+[a-z]+\b[^.!?;]{3,50},\s+who\s+[a-z]+\b[^.!?;]{3,50},?\s+and\s+who\s+[a-z]+\b)",
+        message: "Clean-LLM editorial appositive, abstract commentary tail, or triple-parallel anaphora detected.",
+        suggestion: "State the empirical limit or finding plainly without stepping back to label its significance or using rhetorical parallelism.",
     },
 ];
 
@@ -168,8 +178,18 @@ static COMPILED_RULES: LazyLock<Vec<(&'static PhraseRule, Regex)>> = LazyLock::n
 });
 
 static RE_FORCED_TRIAD: LazyLock<Regex> = LazyLock::new(|| {
-    // Detect abstract three-part noun/adjective lists like "clarity, precision, and impact".
-    Regex::new(r"(?i)\b([a-z]{4,}),\s+([a-z]{4,}),\s+and\s+([a-z]{4,})\b").unwrap()
+    // Detect three-part noun/adjective lists with or without an Oxford comma
+    // (e.g., "clarity, precision, and impact" or "roles, resources and exposures").
+    Regex::new(r"(?i)\b([a-z]{4,}),\s+([a-z]{4,}),?\s+and\s+([a-z]{4,})\b").unwrap()
+});
+
+static RE_COMPOUND_AND_STITCH: LazyLock<Regex> = LazyLock::new(|| {
+    // Detect repetitive ", and [new independent clause starter]" stitching typical of clean-LLM prose.
+    Regex::new(r"(?i),\s+and\s+(?:a|an|the|some|both|these|this|those|it|they|levels|inactivity|insufficiency|in\s+[a-z]+)\b").unwrap()
+});
+
+static RE_TEXTBOOK_TEMPLATE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)\b(?:refers to|is treated as|is expected to)\b").unwrap()
 });
 
 static RE_BOLD_SPAN: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\*\*[^*\n]{2,60}\*\*").unwrap());
@@ -347,7 +367,8 @@ pub fn detect_patterns(
     }
 
     // 7. Structural check for enumerated ordinal chains ("First, ... Second, ...") inside a single prose paragraph.
-    for para in split_paragraphs(text) {
+    let paragraphs = split_paragraphs(text);
+    for para in &paragraphs {
         let lower = para.to_ascii_lowercase();
         let has_first = lower.contains("first, ") || lower.starts_with("first,");
         let has_second = lower.contains("second, ");
@@ -364,6 +385,78 @@ pub fn detect_patterns(
                 matched_text: label.to_string(),
                 message: "Inline ordinal enumeration inside a single prose paragraph creates a formulaic roadmap cadence.".to_string(),
                 suggestion: "Weave the points into connected prose without numbered 'First, ... Second, ...' signposts.".to_string(),
+            });
+        }
+    }
+
+    // 8. Repetitive ", and [clause]" compound stitching (authentic academic baseline ~1.0 per 1k words).
+    let stitch_count = RE_COMPOUND_AND_STITCH.find_iter(text).count();
+    let stitch_rate = (stitch_count as f64) * 1000.0 / (word_count as f64);
+    if stitch_count >= 3 && stitch_rate > 4.0 {
+        findings.push(PatternFinding {
+            category: PatternCategory::CompoundAndStitching,
+            severity: Severity::Medium,
+            matched_text: format!("{stitch_count} occurrences ({stitch_rate:.1} per 1,000 words)"),
+            message: format!(
+                "Frequent ', and [clause]' stitching ({stitch_rate:.1}/1,000 words) creates a synthetic compound cadence."
+            ),
+            suggestion: "Break glued pairs into separate sentences, subordinate with 'although'/'whereas'/'because', or use a semicolon where clauses are closely tied.".to_string(),
+        });
+    }
+
+    // 9. Repeated dictionary/textbook templates ("refers to", "is treated as", "is expected to").
+    let template_hits: Vec<String> = RE_TEXTBOOK_TEMPLATE
+        .find_iter(text)
+        .map(|m| m.as_str().to_string())
+        .collect();
+    if template_hits.len() >= 3 {
+        findings.push(PatternFinding {
+            category: PatternCategory::TextbookDefinitionTemplate,
+            severity: Severity::Low,
+            matched_text: template_hits.join(" | "),
+            message: format!(
+                "Repeated textbook definition/variable templates ({} hits) make prose read like a generic outline.",
+                template_hits.len()
+            ),
+            suggestion: "Integrate definitions and variable roles naturally into the scholarly argument instead of repeating 'refers to' or 'is expected to'.".to_string(),
+        });
+    }
+
+    // 10. Cookie-cutter paragraph symmetry: >=5 substantive paragraphs all tightly clustered in length.
+    let body_paras: Vec<(usize, usize)> = paragraphs
+        .iter()
+        .filter_map(|p| {
+            let wc = count_words(p);
+            if wc >= 45 {
+                Some((wc, split_sentences(p).len()))
+            } else {
+                None
+            }
+        })
+        .collect();
+    if body_paras.len() >= 5 {
+        let mean_wc = body_paras.iter().map(|(w, _)| *w as f64).sum::<f64>() / body_paras.len() as f64;
+        let var_wc = body_paras
+            .iter()
+            .map(|(w, _)| {
+                let d = *w as f64 - mean_wc;
+                d * d
+            })
+            .sum::<f64>()
+            / body_paras.len() as f64;
+        let para_cv = if mean_wc > 0.0 { var_wc.sqrt() / mean_wc } else { 1.0 };
+        let all_mini = body_paras.iter().all(|(_, sc)| (3..=5).contains(sc));
+        if all_mini && para_cv < 0.28 {
+            findings.push(PatternFinding {
+                category: PatternCategory::RepeatedParagraphStructure,
+                severity: Severity::Medium,
+                matched_text: format!(
+                    "{} consecutive 3-5 sentence paragraphs (word-count CV {:.2})",
+                    body_paras.len(),
+                    para_cv
+                ),
+                message: "Uniform 3-5 sentence mini-paragraphs create a predictable AI template rhythm.".to_string(),
+                suggestion: "Vary paragraph lengths substantially by merging tightly related points into fuller analytical synthesis paragraphs alongside shorter focused ones.".to_string(),
             });
         }
     }

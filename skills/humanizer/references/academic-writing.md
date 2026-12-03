@@ -68,9 +68,27 @@ Removing obvious buzzwords (*delve*, *tapestry*, *moreover*) is not enough for s
    - *Avoid:* Narrating what the chapter or study is doing (*"This matters here because..."*, *"Where this chapter reports such findings, it keeps to..."*, *"This study adopts that broader meaning."*, *"That leaves open the question this study raises:"*, *"Table 2.1 shows how the levels are applied in this study."*).
    - *Prefer:* State the operational definition, methodological constraint, or research gap directly, and refer to tables parenthetically (e.g., `(Table 2.1)`).
 
-5. **Mechanical "Single Study → Caveat → Local Tie-Back" Loops**
-   - *Avoid:* Reviewing one paper per paragraph and ending every single subsection with an identical caveat linking back to your study site.
-   - *Prefer:* Synthesize **multiple authors within the same paragraph** around shared findings, divergent denominators, sample designs, or measurement limits—just as dense empirical reporting does—and reserve consolidated gap analysis for the dedicated gap section.
+5. **Mechanical "Single Study → Caveat → Local Tie-Back" Loops & Cookie-Cutter Mini-Paragraphs**
+   - *Avoid:* Writing every subsection as a neat 3–5 sentence mini-paragraph following `[Textbook definition] → [3-item list] → [Study A, and Study B] → ["In the present study..." / "Applied to this study..." wrap-up]`.
+   - *Prefer:* Synthesize **multiple authors within fuller, uneven paragraphs** around shared findings, divergent denominators, sample designs, or measurement limits—and reserve consolidated study framing for the dedicated conceptual/gap section rather than repeating *"In the present study..."* at the end of every subsection.
+
+6. **Layer-2 Syntactic Reflexes (What LLMs Fall Back To After Buzzwords Are Removed)**
+   When obvious clichés and em dashes are removed, LLMs still trigger neural detectors through five subtler reflexes—replace every one of them:
+   - **`, and [new independent clause]` stitching**:
+     - *Avoid:* *"Survey A estimated prevalence at 32.5%, and a 2017 national survey reported 38%."* / *"Model A grouped 23 studies, and Author B found barriers across five domains."*
+     - *Prefer:* Separate independent empirical findings cleanly or connect them through logical subordination/semicolons (*"National estimates have climbed from 8.5% in 1995 to 32.5% by 2020 (Adeloye et al., 2021); a 2017 nationwide screening put adult prevalence even higher at 38% (Odili et al., 2020)."*).
+   - **Dictionary openings & robotic variable templates**:
+     - *Avoid:* *"Physical activity refers to..."* / *"Blood pressure control refers to..."* / *"Gender is treated as the main independent variable. It is expected to shape... Physical activity is expected to influence..."*
+     - *Prefer:* Anchor definitions directly in disciplinary usage (*"Under WHO guidelines, adults are advised to..."*, *"Clinical thresholds in Nigerian hypertension surveys sit at 140/90 mmHg..."*) and describe analytical relationships in varied, concrete clauses.
+   - **Appositive editorial labels & `, which suggests/are...` commentary tails**:
+     - *Avoid:* *"Self-report introduces recall error, a limitation that Author (2024) acknowledged."* / *"...which suggests that the same social arrangement can carry different consequences."* / *"...which are the stages at which gaps appear."*
+     - *Prefer:* State the methodological constraint or empirical point directly (*"Adeke et al. (2024) noted that self-reported IPAQ minutes are vulnerable to recall bias."*) without adding an abstract takeaway tail.
+   - **Dense 3-part nominal triads & parallel anaphora**:
+     - *Avoid:* Repeating 3-item lists in paragraph after paragraph (*"roles, resources and exposures"*; *"norms, expectations and opportunities"*; *"who has leisure time, who carries caregiving work, and who can seek care"*).
+     - *Prefer:* Keep triads sparse (`< 8` per 1,000 words) and vary between single focused nouns, two-item pairs, and concrete empirical examples.
+   - **Magazine-style short punchlines disguised as burstiness**:
+     - *Avoid:* Dropping 4–7 word dramatic sentences (*"The burden is large and growing."*, *"The distinction matters in Nigeria..."*) into scholarly prose.
+     - *Prefer:* Fold the trend directly into the data sentence (*"Hypertension prevalence in Nigeria rose nearly fourfold between 1995 and 2020..."*).
 
 ## 7. Empirically Calibrated Academic Writing Benchmarks
 
@@ -78,11 +96,13 @@ Derived from anonymized stylometric analysis across 29 multi-discipline academic
 
 | Writing Characteristic | Authentic Academic Target | Synthetic / Over-Polished Risk |
 | :--- | :--- | :--- |
-| **Sentence-length spread (CV)** | `0.50 – 0.60` (mean ~21–24 words) | Tight clustering (`CV < 0.30`) or uniform 16–20 word streaks |
-| **Long subordinate sentences (≥23w)** | `~38% – 44%` (using `because`, `although`, `whereas`, `which`, `since`) | Choppy flat SVO chains with few subordinate clauses |
+| **Sentence-length spread (CV)** | `0.50 – 0.60` (mean ~21–26 words) | Tight clustering (`CV < 0.42`) or uniform 16–24 word streaks |
+| **Paragraph-length variation** | Uneven organic paragraphs (`CV > 0.35`) | Cookie-cutter 3–5 sentence mini-paragraphs (`CV < 0.28`) |
+| **Compound `, and [clause]` stitching** | `~1.0` per 1,000 words | `> 4.0` per 1,000 words (stitching separate facts with `, and`) |
+| **3-part nominal lists (triads)** | `< 8` per 1,000 words | `> 12` per 1,000 words or parallel `who..., who..., and who...` |
+| **Dictionary / appositive / meta-tails** | `0` per 1,000 words | Repeated `refers to`, `, a limitation that...`, `, which suggests...` |
 | **Lexical diversity (MATTR-100)** | `0.67 – 0.72` (consistent reuse of core domain terms) | `> 0.75` from artificially rotating synonyms for the same concept |
 | **Trailing participle tails** (`, ensuring...`) | `0` per 1,000 words | Repeated `, ensuring / , highlighting / , underscoring...` endings |
-| **Em dashes (`—`)** | `< 0.3` per 1,000 words (near zero) | Frequent em dashes (`> 1.5` per 1,000 words) |
-| **Formal transition openers** | `~4% – 6%` of sentences | `> 15%` or consecutive transition openers |
-| **`This ...` sentence openers** | `< 4%` of sentences | Chains of *"This shows..."*, *"This ensures..."*, *"This matters..."* |
+| **Em dashes (`—`) / Semicolons (`;`)** | Em dashes `< 0.3 / 1k`; semicolons `~2–3 / 1k` | Frequent em dashes (`> 1.5 / 1k`) with zero semicolons |
+| **Formal transition & `This ...` openers** | Transitions `~4% – 6%`; `This ...` `< 4%` | `> 15%` transitions or chains of *"This shows..."*, *"This matters..."* |
 | **Passive voice** | Organic `~6 – 8` per 1,000 words (methods & definitions) | Blanket active-only rewriting OR >55% mechanical passive |

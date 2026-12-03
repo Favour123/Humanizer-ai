@@ -134,3 +134,22 @@ urban (39.2%) and rural (37.5%) residents, indicating a narrower geographic gap 
     );
     assert!(clean_report.readability.mattr_100 > 0.0 && clean_report.readability.mattr_100 <= 1.0);
 }
+
+#[test]
+fn detects_layer2_clean_llm_syntactic_reflexes() {
+    let cfg = HumanizerConfig::default();
+
+    let layer2_sample = "\
+Activity refers to bodily movement, and some surveys record walking, trading and chores. \
+Self-report introduces recall error, a limitation that prior work acknowledged, and a national survey reported higher rates. \
+Gender refers to social norms, expectations and opportunities, and these influence access to care, which suggests that roles shape outcomes. \
+Age is treated as a covariate. Exposure is expected to shape participation, and both factors can add stress.";
+
+    let report = analyze_text(layer2_sample, WritingContext::Academic, &cfg);
+    let categories: Vec<PatternCategory> = report.patterns.iter().map(|p| p.category).collect();
+
+    assert!(categories.contains(&PatternCategory::CompoundAndStitching));
+    assert!(categories.contains(&PatternCategory::EditorialAppositiveOrTail));
+    assert!(categories.contains(&PatternCategory::TextbookDefinitionTemplate));
+    assert!(categories.contains(&PatternCategory::ForcedTriad));
+}

@@ -52,7 +52,10 @@ Evaluate these 16 patterns in context rather than blindly deleting individual wo
 16. **Redundant restatement**: Saying the same claim twice in adjacent sentences with slightly different synonyms.
 17. **Trailing participle consequence clauses**: Appending `, ensuring...`, `, highlighting...`, `, underscoring...`, `, fostering...`, `, showcasing...`, `, thereby enabling...` to the end of sentences → Break into two direct sentences or use a concrete finite verb.
 18. **Tidy paragraph wrap-up sentences**: Ending every paragraph with a bow (*"This ensures that..."*, *"Ultimately, this demonstrates..."*, *"By doing so, teams can..."*) → Cut the summary tail once the concrete point has landed.
-19. **Uniform paragraph & sentence-length symmetry**: 4+ consecutive sentences sitting within ±4 words of each other, or every paragraph matching the exact same 3-sentence "claim → elaboration → mini-summary" mold → Deliberately mix short (5–9 words) and longer (22–30 words) sentences and let paragraphs vary naturally in length.
+19. **Uniform paragraph & sentence-length symmetry**: 4+ consecutive sentences sitting within ±4 words of each other, or every paragraph matching the exact same 3–5 sentence "definition → elaboration → mini-summary" mold → Mix short and long sentences naturally and vary paragraph lengths substantially.
+20. **Compound `, and [clause]` stitching**: Replacing em dashes or transitions by gluing pairs of independent facts with `, and [subject + verb]` (`> 4` per 1,000 words) → Split into separate sentences, subordinate with `although`/`whereas`/`because`, or join closely related clauses with a semicolon (`;`).
+21. **Editorial appositive labels & `, which suggests/are...` commentary tails**: Tagging clauses with `, a limitation that...`, `, which suggests that...`, `, which are the stages at which...`, or dramatic 5-word punchlines (`"The burden is large and growing."`) → Fold the constraint or trend directly into concrete factual prose.
+22. **Textbook definition & variable chains**: Repeating `"X refers to..."`, `"Y refers to..."`, `"X is treated as..."`, `"It is expected to..."` → Integrate definitions and study variables naturally into disciplinary prose.
 
 ## 4. When NOT to Rewrite
 
