@@ -31,3 +31,22 @@ Or use the provided cross-platform installer scripts:
 ## Optional Rust CLI Pairing
 
 If you also install the `humanizer` Rust CLI (`cargo install --path .`), Claude Code can automatically invoke `humanizer analyze`, `humanizer academic`, and `humanizer check` locally without any API keys or Python runtime.
+
+---
+
+## Claude.ai (Web) & Claude Desktop
+
+### Option A: Upload as a Custom Skill (ZIP)
+
+1. Package the `skills/humanizer/` folder into a ZIP archive (zip the folder itself so `humanizer/SKILL.md` is inside):
+   - **Windows (PowerShell)**: `Compress-Archive -Path .\skills\humanizer -DestinationPath .\humanizer.zip -Force`
+   - **macOS / Linux**: `(cd skills && zip -r ../humanizer.zip humanizer)`
+2. In **Claude.ai** (or Claude Desktop), open **Settings → Capabilities** and enable **Code execution and file creation**.
+3. Open **Customize → Skills → `+` → Upload a skill**, select `humanizer.zip`, and toggle **humanizer** ON.
+4. Start a new chat and ask Claude to humanize, simplify, or polish your text—Claude loads the skill automatically when relevant.
+
+### Option B: Use in a Claude Project
+
+1. Create a new **Project** in Claude.ai.
+2. Paste [`skills/humanizer/SKILL.md`](../skills/humanizer/SKILL.md) into **Project Instructions**.
+3. Upload the 5 guides from `skills/humanizer/references/` into **Project Knowledge**.

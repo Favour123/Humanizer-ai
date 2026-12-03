@@ -42,16 +42,44 @@ Humanizer combines two modular layers:
 .\scripts\install.ps1 -AllSkills
 ```
 
-Or install for a single platform (`--claude`, `--cursor`, `--gemini`, `--antigravity`, `--codex`, or `--project /path/to/repo`). See [INSTALLATION.md](INSTALLATION.md) and [docs/PLATFORM_INTEGRATIONS.md](docs/PLATFORM_INTEGRATIONS.md) for platform-specific manifests and ChatGPT workflows.
+Or install for a single platform (`--claude`, `--cursor`, `--gemini`, `--antigravity`, `--codex`, or `--project /path/to/repo`). See [INSTALLATION.md](INSTALLATION.md) and [docs/PLATFORM_INTEGRATIONS.md](docs/PLATFORM_INTEGRATIONS.md) for platform-specific manifests and web workflows.
 
-### 2. Install the Rust CLI
+### 2. Use on the Web (Claude Web, Gemini Web & ChatGPT Web)
+
+The Agent Skill works standalone in web AI apps without installing Rust. First, package `skills/humanizer/` as a ZIP archive (keeping the `humanizer/` folder at the top level of the ZIP):
+
+**Windows (PowerShell):**
+```powershell
+Compress-Archive -Path .\skills\humanizer -DestinationPath .\humanizer.zip -Force
+```
+
+**macOS / Linux:**
+```bash
+(cd skills && zip -r ../humanizer.zip humanizer)
+```
+
+- **Claude Web (`claude.ai`) & Claude Desktop**:
+  1. Go to **Settings → Capabilities** and enable **Code execution and file creation**.
+  2. Open **Customize → Skills → `+` → Upload a skill**, upload `humanizer.zip`, and toggle **humanizer** ON.
+  3. *Alternative (Claude Projects)*: Paste `skills/humanizer/SKILL.md` into **Project Instructions** and upload `skills/humanizer/references/*.md` into **Project Knowledge**.
+- **Gemini Web (`gemini.google.com`)**:
+  1. Open the sidebar → **Customize → Skills** (or **More → Skills**).
+  2. Click **Create → Upload** and upload `humanizer.zip` (or the `skills/humanizer/` folder).
+  3. Trigger it in any chat via `/humanizer` or `@humanizer` (or naturally ask Gemini to humanize/rewrite text).
+  4. *Alternative (if your account shows Gems)*: Create a Gem, paste `skills/humanizer/SKILL.md` into **Instructions**, and upload `skills/humanizer/references/*.md` under **Knowledge**.
+- **ChatGPT Web (`chatgpt.com`)**:
+  1. **ChatGPT Projects**: Create a Project, paste `skills/humanizer/SKILL.md` into **Project Instructions**, and upload the 5 files from `skills/humanizer/references/` into **Project Files**.
+  2. **Custom GPTs**: Go to **Explore GPTs → Create**, paste `skills/humanizer/SKILL.md` into **Instructions**, and upload `skills/humanizer/references/*.md` under **Knowledge**.
+  3. **ChatGPT Skills** *(Enterprise / Business / supported plans)*: Upload `humanizer.zip` (or `skills/humanizer/SKILL.md` + `references/*.md`) in your workspace skills settings.
+
+### 3. Install the Rust CLI
 
 ```bash
 cargo install --path . --locked
 humanizer version
 ```
 
-### 3. Try the CLI
+### 4. Try the CLI
 
 ```bash
 # Generate a default humanizer.toml configuration file

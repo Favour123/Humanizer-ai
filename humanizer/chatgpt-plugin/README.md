@@ -27,12 +27,27 @@ If the `humanizer` Rust CLI is also installed on your `PATH`, Codex can run `hum
 
 ---
 
-## 2. ChatGPT (Web / Projects / Custom GPTs / Skills Upload)
+## 2. ChatGPT Web (`chatgpt.com`)
 
-For ChatGPT web and workspace environments:
+Because the ChatGPT web interface does not execute local Rust binaries directly, the Agent Skill runs standalone (you can still pair it locally with the `humanizer` CLI on your machine or inside Codex).
 
-1. **ChatGPT Skills / Projects (where supported by your plan)**: Upload [`../skills/humanizer/SKILL.md`](../skills/humanizer/SKILL.md) and the files in [`../skills/humanizer/references/`](../skills/humanizer/references/) as project knowledge or a workspace skill bundle.
-2. **Custom GPTs**:
-   - Paste the workflow instructions from `skills/humanizer/SKILL.md` into the Custom GPT's **Instructions** field.
-   - Upload the 5 reference guides from `skills/humanizer/references/` into the Custom GPT's **Knowledge** files.
-   - Note that the ChatGPT web interface does not run local Rust binaries directly; the Skill layer operates standalone, while the local Rust CLI can be used alongside it on your machine or inside Codex.
+### Option A: ChatGPT Projects (Fastest for Everyday Use)
+
+1. Open [chatgpt.com](https://chatgpt.com) and create a new **Project** (e.g., *Humanizer*).
+2. Open **Project Instructions** and paste the contents of [`../skills/humanizer/SKILL.md`](../skills/humanizer/SKILL.md).
+3. Upload the 5 reference files from [`../skills/humanizer/references/`](../skills/humanizer/references/) into **Project Files**.
+4. Any chat inside that Project will automatically follow the Humanizer rules and semantic-preservation checklist.
+
+### Option B: Custom GPT
+
+1. Go to **Explore GPTs → Create → Configure**.
+2. Name the GPT **Humanizer** and paste [`../skills/humanizer/SKILL.md`](../skills/humanizer/SKILL.md) into **Instructions**.
+3. Upload the 5 files from [`../skills/humanizer/references/`](../skills/humanizer/references/) under **Knowledge**.
+4. Save (private or workspace-only) and mention `@Humanizer` or open the GPT whenever you want to rewrite or polish prose.
+
+### Option C: ChatGPT Skills (Enterprise / Business / Supported Plans)
+
+1. Package `skills/humanizer/` as `humanizer.zip`:
+   - **Windows (PowerShell)**: `Compress-Archive -Path .\skills\humanizer -DestinationPath .\humanizer.zip -Force`
+   - **macOS / Linux**: `(cd skills && zip -r ../humanizer.zip humanizer)`
+2. Upload `humanizer.zip` (or `skills/humanizer/SKILL.md` + `references/*.md`) through your ChatGPT Skills / Workspace management panel.

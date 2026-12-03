@@ -44,3 +44,27 @@ Antigravity's `agy plugin install` can also import extensions packaged with `gem
 Or run:
 - macOS / Linux: `./scripts/install.sh --antigravity`
 - Windows (PowerShell): `.\scripts\install.ps1 -Antigravity`
+
+---
+
+## Gemini Web (`gemini.google.com`)
+
+Gemini Web supports uploading Agent Skills directly (`SKILL.md` + supporting reference files).
+
+### Option A: Upload as a Gemini Skill (Recommended)
+
+1. Package `skills/humanizer/` into `humanizer.zip` (or upload the `skills/humanizer/` folder directly):
+   - **Windows (PowerShell)**: `Compress-Archive -Path .\skills\humanizer -DestinationPath .\humanizer.zip -Force`
+   - **macOS / Linux**: `(cd skills && zip -r ../humanizer.zip humanizer)`
+2. Open [gemini.google.com](https://gemini.google.com) in your browser.
+3. In the sidebar, open **Customize → Skills** (or **More → Skills**).
+4. Click **Create → Upload** and upload `humanizer.zip` (or the `skills/humanizer/` folder).
+5. Review the imported skill metadata and save.
+6. In any Gemini chat, invoke it with `/humanizer` or `@humanizer` (e.g., `/humanizer Rewrite this draft for an academic journal and preserve all citations`).
+
+### Option B: Legacy Gems Interface (if shown on your account)
+
+1. Open **Gem Manager → New Gem**.
+2. Paste [`skills/humanizer/SKILL.md`](../skills/humanizer/SKILL.md) into **Instructions**.
+3. Upload the 5 reference guides from `skills/humanizer/references/` under **Knowledge**.
+4. Save and start chatting with your Humanizer Gem.
