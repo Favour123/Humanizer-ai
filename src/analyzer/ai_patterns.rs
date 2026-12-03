@@ -1,4 +1,4 @@
-﻿use crate::config::{HumanizerConfig, WritingContext};
+use crate::config::{HumanizerConfig, WritingContext};
 use crate::linguistic::morphology::is_past_participle;
 use crate::linguistic::sentences::{count_words, split_paragraphs, split_sentences};
 use crate::linguistic::tokenizer::word_tokens;
