@@ -22,6 +22,10 @@ pub struct ReadabilityMetrics {
     pub lexical_diversity: f64,
     /// Moving-Average Type-Token Ratio over 100-word windows (length-independent lexical diversity).
     pub mattr_100: f64,
+    /// Fraction of tokens that are common English function words (articles, prepositions, pronouns, auxiliaries, conjunctions).
+    pub function_word_ratio: f64,
+    /// Fraction of tokens with >= 8 alphabetic characters.
+    pub long_word_ratio: f64,
     /// Fraction of words with >= 3 syllables.
     pub complex_word_ratio: f64,
     pub complex_words: Vec<String>,
@@ -47,6 +51,8 @@ pub fn compute_readability(text: &str) -> ReadabilityMetrics {
             coleman_liau_index: 0.0,
             lexical_diversity: 0.0,
             mattr_100: 0.0,
+            function_word_ratio: 0.0,
+            long_word_ratio: 0.0,
             complex_word_ratio: 0.0,
             complex_words: Vec::new(),
         };
@@ -57,12 +63,21 @@ pub fn compute_readability(text: &str) -> ReadabilityMetrics {
     let mut unique_words = HashSet::new();
     let mut complex_set = HashSet::new();
     let mut complex_count = 0usize;
+    let mut function_word_count = 0usize;
+    let mut long_word_count = 0usize;
 
     for w in &words {
         let syl = estimate_syllables(&w.lower);
         syllable_count += syl;
-        char_count += w.text.chars().filter(|c| c.is_alphabetic()).count();
+        let alpha_len = w.text.chars().filter(|c| c.is_alphabetic()).count();
+        char_count += alpha_len;
         unique_words.insert(w.lower.clone());
+        if is_function_word(&w.lower) {
+            function_word_count += 1;
+        }
+        if alpha_len >= 8 {
+            long_word_count += 1;
+        }
         if syl >= 3 && w.lower.len() >= 8 {
             complex_count += 1;
             complex_set.insert(w.lower.clone());
@@ -101,6 +116,8 @@ pub fn compute_readability(text: &str) -> ReadabilityMetrics {
         coleman_liau_index: round2(cli),
         lexical_diversity: round2(unique_words.len() as f64 / w_f),
         mattr_100: round2(mattr_100),
+        function_word_ratio: round2(function_word_count as f64 / w_f),
+        long_word_ratio: round2(long_word_count as f64 / w_f),
         complex_word_ratio: round2(complex_count as f64 / w_f),
         complex_words,
     }
@@ -162,6 +179,23 @@ pub fn estimate_syllables(word: &str) -> usize {
     }
 
     count.max(1)
+}
+
+fn is_function_word(word: &str) -> bool {
+    matches!(
+        word,
+        "a" | "an" | "the"
+            | "and" | "or" | "but" | "nor" | "so" | "yet"
+            | "if" | "than" | "that" | "though" | "although" | "because" | "since" | "unless" | "until" | "when" | "where" | "whether" | "while" | "whereas"
+            | "in" | "on" | "at" | "to" | "for" | "of" | "with" | "by" | "from" | "as" | "into" | "about" | "over" | "after" | "before" | "between" | "under" | "through" | "during" | "without" | "within" | "among" | "against" | "across" | "near" | "per" | "up" | "out" | "off" | "down"
+            | "i" | "you" | "he" | "she" | "it" | "we" | "they" | "me" | "him" | "her" | "us" | "them"
+            | "my" | "your" | "his" | "its" | "our" | "their"
+            | "this" | "these" | "those" | "who" | "whom" | "whose" | "which" | "what"
+            | "be" | "am" | "is" | "are" | "was" | "were" | "been" | "being"
+            | "have" | "has" | "had" | "do" | "does" | "did"
+            | "will" | "would" | "shall" | "should" | "can" | "could" | "may" | "might" | "must"
+            | "not" | "no" | "all" | "any" | "some" | "many" | "most" | "more" | "few" | "each" | "every" | "both" | "other" | "such" | "only" | "also" | "very" | "just" | "there" | "here" | "then" | "how"
+    )
 }
 
 fn round2(v: f64) -> f64 {

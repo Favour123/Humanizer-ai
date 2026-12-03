@@ -77,6 +77,36 @@ fn build_suggestions(
         );
     }
 
+    let total_sentences = structure.sentence_lengths.len();
+    if total_sentences >= 4 {
+        let very_long_ratio = structure.very_long_sentences as f64 / total_sentences as f64;
+        if structure.very_long_sentences >= 2 && very_long_ratio >= 0.12 {
+            suggestions.push(format!(
+                "{} of {} sentences ({:.0}%) run 35+ words; split dense multi-clause statements so each sentence carries one main point.",
+                structure.very_long_sentences,
+                total_sentences,
+                very_long_ratio * 100.0
+            ));
+        }
+    }
+
+    if total_sentences >= 8 {
+        let short_ratio = structure.short_sentences as f64 / total_sentences as f64;
+        if short_ratio < 0.05 {
+            suggestions.push(
+                "Very few short sentences (<=10 words); mix in plain, concise factual statements to break up long prose."
+                    .to_string(),
+            );
+        }
+    }
+
+    if readability.word_count >= 100 && readability.function_word_ratio < 0.35 {
+        suggestions.push(format!(
+            "Low function-word ratio ({:.0}%, typical natural English ~38%–44%) signals over-compressed, noun-heavy prose; unpack stacked modifiers and statistics into plain clauses.",
+            readability.function_word_ratio * 100.0
+        ));
+    }
+
     if !repetition.repeated_openings.is_empty() {
         let top = &repetition.repeated_openings[0];
         suggestions.push(format!(
@@ -141,18 +171,21 @@ impl AnalysisReport {
             self.readability.flesch_kincaid_grade
         ));
         out.push_str(&format!(
-            "Sentence lengths: min={} max={} std_dev={:.2} variation={:.2} (short={}, medium={}, long={})\n",
+            "Sentence lengths: min={} max={} std_dev={:.2} variation={:.2} (short={}, medium={}, long={}, very_long={})\n",
             self.sentence_structure.min_length,
             self.sentence_structure.max_length,
             self.sentence_structure.std_dev,
             self.sentence_structure.variation_coefficient,
             self.sentence_structure.short_sentences,
             self.sentence_structure.medium_sentences,
-            self.sentence_structure.long_sentences
+            self.sentence_structure.long_sentences,
+            self.sentence_structure.very_long_sentences
         ));
         out.push_str(&format!(
-            "Lexical diversity: {:.2} | Complex word ratio: {:.2} | Repetition index: {:.2}\n",
+            "Lexical diversity: {:.2} | Function words: {:.0}% | Long words (8+ chars): {:.0}% | Complex word ratio: {:.2} | Repetition index: {:.2}\n",
             self.readability.lexical_diversity,
+            self.readability.function_word_ratio * 100.0,
+            self.readability.long_word_ratio * 100.0,
             self.readability.complex_word_ratio,
             self.repetition.repetition_index
         ));
@@ -196,12 +229,19 @@ impl AnalysisReport {
             self.readability.coleman_liau_index
         ));
         out.push_str(&format!(
-            "- **Sentence Length Distribution**: min {}, mean {:.1}, max {}, std dev {:.2}, variation {:.2}\n",
+            "- **Sentence Length Distribution**: min {}, mean {:.1}, max {}, std dev {:.2}, variation {:.2} (35+ words: {})\n",
             self.sentence_structure.min_length,
             self.sentence_structure.mean_length,
             self.sentence_structure.max_length,
             self.sentence_structure.std_dev,
-            self.sentence_structure.variation_coefficient
+            self.sentence_structure.variation_coefficient,
+            self.sentence_structure.very_long_sentences
+        ));
+        out.push_str(&format!(
+            "- **Density**: function words {:.0}%, long words (8+ chars) {:.0}%, MATTR-100 {:.2}\n",
+            self.readability.function_word_ratio * 100.0,
+            self.readability.long_word_ratio * 100.0,
+            self.readability.mattr_100
         ));
         out.push_str(&format!(
             "- **Repetition Index**: {:.2}\n\n",

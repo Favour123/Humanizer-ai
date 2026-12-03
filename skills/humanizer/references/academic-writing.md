@@ -4,8 +4,8 @@ Use this reference for **Academic** (`academic`) and **Research** (`research`) w
 
 ## Core Expectations
 
-- Maintain scholarly rigor, objective tone, and precise disciplinary terminology.
-- Simplify convoluted syntax and filler **without** dumbing down concepts or flattening technical distinctions.
+- Maintain scholarly rigor, objective tone, and accurate disciplinary terminology.
+- Unpack dense syntax and filler **without** dumbing down concepts or flattening technical distinctions.
 - Preserve the exact strength of claims (do not turn *"suggests"* into *"proves"*, or *"correlated with"* into *"caused by"*).
 
 ## 1. Contractions
@@ -17,7 +17,7 @@ Use this reference for **Academic** (`academic`) and **Research** (`research`) w
 
 ## 2. Academic Transitions
 
-Available transitions grouped by logical function:
+Use formal transitions sparingly and only when the logical link genuinely requires one:
 - **Addition**: *Moreover*, *Furthermore*, *Additionally*, *In addition*
 - **Cause / Effect**: *Therefore*, *Consequently*, *Hence*, *As a result*
 - **Contrast**: *However*, *Nevertheless*, *Nonetheless*, *In contrast*
@@ -25,22 +25,22 @@ Available transitions grouped by logical function:
 - **Illustration**: *For instance*, *In particular*
 
 **Strict rules:**
-- Only insert a transition when the logical relationship between adjacent sentences genuinely supports it.
-- Never insert transitions randomly just to sound scholarly.
-- Never place transitions at the beginning of consecutive sentences.
-- Do not repeat the same transition within a paragraph.
+- Never insert transitions just to sound scholarly.
+- Never open consecutive sentences with formal transitions.
+- Do not repeat the same transition inside a single paragraph.
 
 ## 3. Passive vs. Active Voice
 
-- Passive voice is appropriate in methods descriptions or when the procedure/object matters more than the experimenter (*"Samples were incubated at 37 °C"*).
-- Active voice is often clearer for stating contributions, arguments, and results (*"We evaluate three regularization schedules"* or *"The model reduces error by 4.2%"*).
-- Never force passive voice onto intransitive verbs, complex multi-clause sentences, or statements where naming the actor prevents ambiguity.
+- Passive voice fits methods descriptions and procedures where the object matters more than the actor (*"Samples were incubated at 37 °C"*).
+- Active voice is clearer for stating arguments, study findings, and contributions (*"Patel et al. (2022) measured..."* or *"The model reduces error by 4.2%"*).
+- Never force passive voice onto intransitive verbs or multi-clause statements where naming the actor prevents ambiguity.
 
-## 4. Vocabulary & Synonyms
+## 4. Vocabulary, Precision & Natural Repetition
 
-- Prefer accurate scholarly terms over inflated pseudo-academic jargon (*"use"* or *"employ"* over *"leverage"* or *"utilize"*).
+- Prefer plain scholarly words over inflated pseudo-academic jargon (*"use"* over *"utilize"*, *"show"* over *"demonstrate"* when plain, *"cause"* over *"driver"*).
 - Never replace standardized terms (*null hypothesis*, *confidence interval*, *p-value*, *ground truth*, *ablation study*).
 - Never swap words inside fixed academic expressions (*in contrast*, *as a result*, *take into account*).
+- **Repeat core terms consistently.** Real researchers write the same domain terms and plain phrases (*blood pressure*, *physical activity*, *in this group*, *the survey found*) across a section rather than inventing fresh synonyms every sentence.
 
 ## 5. Citations & Evidence Integrity
 
@@ -48,63 +48,28 @@ Available transitions grouped by logical function:
 - Never invent, edit, or reorder bibliographic citations.
 - Keep statistical expressions (`p < 0.05`, `n = 148`, `95% CI [0.41, 0.68]`) verbatim.
 
-## 6. Avoiding "Clean-LLM" Academic Discourse Patterns
+## 6. Writing Natural, Unpacked Academic Prose
 
-Removing obvious buzzwords (*delve*, *tapestry*, *moreover*) is not enough for scholarly writing. Modern LLMs default to a recognizable **"clean essay" cadence** that reads polished on the surface yet feels synthetic in academic review. Actively eliminate these five discourse habits:
+Even when obvious clichés are gone, AI-written academic text often feels heavy and synthetic because it compresses too much into long, uniform, citation-packed blocks. Fix these five habits directly:
 
-1. **Enumerated "Tour-Guide" Roadmaps in Prose**
-   - *Avoid:* *"It has four parts. The first clarifies... The second sets out... The third reviews..."* / *"The model suits this study for two reasons. First, ... Second, ..."* / *"Four points stand out. First, ... Second, ... Third, ... Fourth, ..."*
-   - *Prefer:* State the scope or synthesis directly in connected thematic prose without ordinal numbering (`First... Second... Third...`) inside running paragraphs.
+1. **Unpack overloaded sentences (One main point at a time)**
+   - *Avoid:* Cramming a definition, two percentages, a regional contrast, and a subordinate clause into a 40-word sentence (*"National screening data across six regions show that prevalence climbed from 6.8% in younger adults to 63.0% in older groups, while overall control reached only 14.0% in cities and 10.8% in rural communities, leaving most patients at elevated risk (Author, 2020)."*).
+   - *Prefer:* Spread evidence across clear, natural sentences that use ordinary connecting words (*"A national survey across six regions found that prevalence rose sharply with age, from 6.8% in adults under 30 to 63.0% in those aged 70 and older (Author, 2020). Control rates stayed low in both settings. Only 14.0% of urban patients and 10.8% of rural patients reached target levels."*).
 
-2. **Aphoristic Editorial Punchlines (Magazine Cadence)**
-   - *Avoid:* Short 4–8 word rhetorical mic-drops such as *"A caution is needed, however."*, *"The two are not simple mirror images."*, *"Blood pressure control is a narrower idea."*, or *"Studies that report only overall associations would miss this."*
-   - *Prefer:* Fold conceptual distinctions and methodological caveats directly into substantive sentences anchored in author findings and definitions. Academic sentence-length variety should come from mixing straightforward empirical sentences (12–18 words) with fuller comparative synthesis sentences (22–34 words)—**not** from injecting punchy blog-style one-liners.
+2. **Mix plain short, medium, and occasional longer sentences**
+   - Aim for most sentences around **12–22 words**, paired naturally with **short factual statements (6–10 words)** and occasional fuller comparative sentences (24–30 words).
+   - Short academic sentences should be plain empirical statements (*"Control rates stayed low in both settings."*, *"Most studies come from major cities."*, *"These gaps appear early."*), not dramatic magazine slogans.
 
-3. **Symmetrical Antitheses, Litotes & Rhetorical Echoes**
-   - *Avoid:* Balanced poetic pairings (*"far from rare"*, *"not necessarily the same"*, *"different routes to the same outcome"*, *"None of this evidence comes from X, and none of it asks Y"*, or neat `X fills A, while Y fills B, so Z in quite different ways and under very different constraints`).
-   - *Prefer:* Plain, asymmetric, direct academic reporting focused on the empirical facts.
+3. **Break cookie-cutter paragraph funnels and neat summary bows**
+   - Do not start every paragraph with an abstract thesis announcement (*"National survey data confirm..."*, *"Despite these clinical benefits..."*, *"Drug therapy alone rarely..."*). Open directly with the study, population, problem, or place when it flows better.
+   - Do not close every paragraph or subsection with a wrap-up bow (*"Examining how these factors interact can help practitioners move past generic advice..."* or *"In the present study..."*). Once the concrete gap or evidence is stated, move on.
+   - Vary paragraph lengths naturally instead of making every paragraph a uniform 4-sentence block.
 
-4. **Self-Referential Meta-Narration**
-   - *Avoid:* Narrating what the chapter or study is doing (*"This matters here because..."*, *"Where this chapter reports such findings, it keeps to..."*, *"This study adopts that broader meaning."*, *"That leaves open the question this study raises:"*, *"Table 2.1 shows how the levels are applied in this study."*).
-   - *Prefer:* State the operational definition, methodological constraint, or research gap directly, and refer to tables parenthetically (e.g., `(Table 2.1)`).
+4. **Replace dense nominalizations and trailing participle tails**
+   - Turn stacked noun phrases (*"the prevalence of non-adherence among adult respondents"*) into direct clauses (*"how often adult respondents missed doses"*).
+   - Cut trailing `, ensuring...`, `, highlighting...`, `, underscoring...`, `, pushing...`, `, leaving...` clauses; state the result in a direct verb or a new sentence.
 
-5. **Mechanical "Single Study → Caveat → Local Tie-Back" Loops & Cookie-Cutter Mini-Paragraphs**
-   - *Avoid:* Writing every subsection as a neat 3–5 sentence mini-paragraph following `[Textbook definition] → [3-item list] → [Study A, and Study B] → ["In the present study..." / "Applied to this study..." wrap-up]`.
-   - *Prefer:* Synthesize **multiple authors within fuller, uneven paragraphs** around shared findings, divergent denominators, sample designs, or measurement limits—and reserve consolidated study framing for the dedicated conceptual/gap section rather than repeating *"In the present study..."* at the end of every subsection.
-
-6. **Layer-2 Syntactic Reflexes (What LLMs Fall Back To After Buzzwords Are Removed)**
-   When obvious clichés and em dashes are removed, LLMs still trigger neural detectors through five subtler reflexes—replace every one of them:
-   - **`, and [new independent clause]` stitching**:
-     - *Avoid:* *"Survey A estimated prevalence at 32.5%, and a 2017 national survey reported 38%."* / *"Model A grouped 23 studies, and Author B found barriers across five domains."*
-     - *Prefer:* Separate independent empirical findings cleanly or connect them through logical subordination/semicolons (*"National estimates have climbed from 8.5% in 1995 to 32.5% by 2020 (Adeloye et al., 2021); a 2017 nationwide screening put adult prevalence even higher at 38% (Odili et al., 2020)."*).
-   - **Dictionary openings & robotic variable templates**:
-     - *Avoid:* *"Physical activity refers to..."* / *"Blood pressure control refers to..."* / *"Gender is treated as the main independent variable. It is expected to shape... Physical activity is expected to influence..."*
-     - *Prefer:* Anchor definitions directly in disciplinary usage (*"Under WHO guidelines, adults are advised to..."*, *"Clinical thresholds in Nigerian hypertension surveys sit at 140/90 mmHg..."*) and describe analytical relationships in varied, concrete clauses.
-   - **Appositive editorial labels & `, which suggests/are...` commentary tails**:
-     - *Avoid:* *"Self-report introduces recall error, a limitation that Author (2024) acknowledged."* / *"...which suggests that the same social arrangement can carry different consequences."* / *"...which are the stages at which gaps appear."*
-     - *Prefer:* State the methodological constraint or empirical point directly (*"Adeke et al. (2024) noted that self-reported IPAQ minutes are vulnerable to recall bias."*) without adding an abstract takeaway tail.
-   - **Dense 3-part nominal triads & parallel anaphora**:
-     - *Avoid:* Repeating 3-item lists in paragraph after paragraph (*"roles, resources and exposures"*; *"norms, expectations and opportunities"*; *"who has leisure time, who carries caregiving work, and who can seek care"*).
-     - *Prefer:* Keep triads sparse (`< 8` per 1,000 words) and vary between single focused nouns, two-item pairs, and concrete empirical examples.
-   - **Magazine-style short punchlines disguised as burstiness**:
-     - *Avoid:* Dropping 4–7 word dramatic sentences (*"The burden is large and growing."*, *"The distinction matters in Nigeria..."*) into scholarly prose.
-     - *Prefer:* Fold the trend directly into the data sentence (*"Hypertension prevalence in Nigeria rose nearly fourfold between 1995 and 2020..."*).
-
-## 7. Empirically Calibrated Academic Writing Benchmarks
-
-Derived from anonymized stylometric analysis across 29 multi-discipline academic submissions (theses, critical appraisals, nursing reflections, essays, and portfolios):
-
-| Writing Characteristic | Authentic Academic Target | Synthetic / Over-Polished Risk |
-| :--- | :--- | :--- |
-| **Sentence-length spread (CV)** | `0.50 – 0.65` (mean ~21–26 words) | Tight clustering (`CV < 0.42`) or uniform 16–24 word streaks |
-| **Word length & jargon density** | Mean `~5.4` letters; `~25–28%` words ≥8 letters | Glossy Latinate register (`> 6.0` letters/word, `> 35%` ≥8-letter words) |
-| **Framing-participle / concessive openers** | `< 3%` (`1.5%` empirical baseline) | `> 12%` (`Pooling...`, `Understanding...`, `Despite...`, `To secure...`, `Across...`) |
-| **Paragraph-length variation** | Uneven organic paragraphs (`CV > 0.35`) | Cookie-cutter 3–5 sentence mini-paragraphs (`CV < 0.28`) |
-| **Compound `, and [clause]` stitching** | `~1.0` per 1,000 words | `> 4.0` per 1,000 words (stitching separate facts with `, and`) |
-| **3-part nominal lists (triads)** | `< 8` per 1,000 words | `> 12` per 1,000 words or parallel `who..., who..., and who...` |
-| **Dictionary / appositive / meta-tails** | `0` per 1,000 words | Repeated `refers to`, `, a limitation that...`, `, which suggests...` |
-| **Lexical diversity (MATTR-100)** | `0.67 – 0.72` (consistent reuse of core domain terms) | `> 0.76` (especially `> 0.80`) from rotating synonyms for one concept |
-| **Trailing participle tails** (`, ensuring...`) | `0` per 1,000 words | Repeated `, ensuring / , highlighting / , underscoring...` endings |
-| **Em dashes (`—`) / Semicolons (`;`)** | Em dashes `< 0.3 / 1k`; semicolons `~2–3 / 1k` | Frequent em dashes (`> 1.5 / 1k`) with zero semicolons |
-| **Formal transition & `This ...` openers** | Transitions `~4% – 6%`; `This ...` `< 4%` | `> 15%` transitions or chains of *"This shows..."*, *"This matters..."* |
-| **Passive voice** | Organic `~6 – 8` per 1,000 words (methods & definitions) | Blanket active-only rewriting OR >55% mechanical passive |
+5. **Eliminate mechanical signposting and editorial commentary**
+   - Avoid inline ordinal roadmaps (*"This chapter has four parts. First... Second..."* or *"for two reasons. First... Second..."*).
+   - Avoid dictionary openers (*"X refers to..."*) and self-referential meta-narration (*"Where this chapter reports..."*, *"This matters here because..."*).
+   - Keep em dashes minimal in formal prose; prefer commas, parentheses, or full stops.

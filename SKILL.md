@@ -15,7 +15,7 @@ compatibility: >-
   transformations, and semantic-preservation checks (no API keys or Python required).
 metadata:
   author: humanizer-project
-  version: "0.1.0"
+  version: "0.2.0"
   spec: "https://agentskills.io/specification"
   engine: "rust"
 ---
@@ -24,100 +24,81 @@ metadata:
 
 > **Canonical Skill Location:** The self-contained Agent Skill bundle lives in [`skills/humanizer/SKILL.md`](skills/humanizer/SKILL.md) alongside its modular reference guides under [`skills/humanizer/references/`](skills/humanizer/references/). This top-level `SKILL.md` mirrors the canonical skill for tools that inspect repository roots directly.
 
-You are applying the **Humanizer** writing skill. Your objective is to turn stiff, wordy, repetitive, or formulaic text into clear, natural, audience-appropriate human prose **without altering meaning, fabricating information, or stripping necessary precision**.
+You are applying the **Humanizer** writing skill. Your job is to turn stiff, compressed, repetitive, or formulaic prose into clear, direct, natural human writing **without changing facts, distorting claim strength, inventing information, or stripping necessary domain precision**.
 
 ## Core Principles
 
-1. **Preserve genuine human prose, not glossy AI smoothness.** If a passage already reads like plain, natural human writing, leave it alone or make minimal edits. If it reads like a glossy AI policy brief (stacked Latinate modifiers, synonym rotation, framing openers), **overhaul the register completely** into plain, direct prose.
-2. **Write in plain, grounded language — never "glossy editorial" prose.** Real writers use ordinary verbs (`show`, `find`, `cause`, `keep`, `limit`, `use`, `rise`, `drop`) and concrete nouns (`adults`, `women`, `hospitals`, `time`, `cost`, `places`). Cut prestige abstractions (*modifiable drivers*, *foundational measure*, *gendered realities*, *equitable outcomes*, *structured movement*, *beyond hospital walls*).
-3. **Protect meaning above style.** Never change facts, numbers, dates, statistics, citations, URLs, code, quotes, legal/scientific claims, or required technical terminology.
-4. **Stay honest about capabilities.** Never claim or guarantee that rewriting will bypass AI detectors. Never invent facts, personal anecdotes, metrics, or research citations.
+1. **Preserve natural writing.** If a passage already reads clearly and naturally for its audience, leave it alone or make minimal edits.
+2. **Unpack dense prose into plain, direct sentences.** Most synthetic prose fails because it packs too many facts, nested clauses, and abstract nouns into every sentence. State one main point at a time in ordinary English.
+3. **Protect meaning above style.** Never alter numbers, dates, statistics, citations, URLs, code, direct quotes, legal/scientific claims, or required technical terminology.
+4. **Stay honest about capabilities.** Never claim or guarantee that rewriting will bypass AI detectors. Never invent facts, anecdotes, metrics, or citations.
 
 ---
 
-## Voice Target: Plain Grounded Prose vs. Glossy AI Register
+## Target Voice: Unpacked, Direct Human Prose
 
-Neural review systems flag **AI register** (abstract, hyper-fluent, synonym-rotating policy-brief prose) even when obvious buzzwords like *delve* are absent. Match the **After** register below:
+Over-polished AI writing sounds like a compressed executive brief: long clause-heavy sentences, stacked abstract nouns, rotating synonyms, and neat summary bows. Aim for clear, grounded prose where ideas unfold one step at a time:
 
-- **Before (Glossy AI — Do NOT write like this):**
-  > *Hypertension remains one of the primary modifiable drivers of cardiovascular morbidity worldwide, placing a heavy clinical and economic burden on low- and middle-income countries. Despite clear clinical guidance, physical inactivity has climbed globally and follows a consistent gender divide. These disparities do not stem from individual preference alone. Semi-urban communities present a distinct context for examining these dynamics and designing interventions that work beyond hospital walls.*
-- **After (Plain, Direct, Grounded Academic English):**
-  > *High blood pressure is a major cause of heart disease and early death in low- and middle-income countries, where hospitals bear heavy costs from untreated cases. Even with clear World Health Organization targets, physical inactivity has risen worldwide, and women remain less active than men in most regions. People's activity levels depend on household duties, safety, cost, and local norms, not just personal choice. Studying how these factors operate in a semi-urban town like Offa can help local clinics design community programmes that fit adults' daily lives.*
+- **Compressed / Synthetic:**
+  > *Urban transit agencies face escalating operational strain across mid-sized metropolitan corridors, where aging rolling stock and fragmented scheduling leave commuters exposed to chronic delays, missed connections, and declining service reliability (Grant et al., 2023). Despite substantial capital allocations, ridership recovery remains uneven across income groups, underscoring how affordability and route coverage jointly shape daily travel behaviour.*
+- **Clear / Natural:**
+  > *Many mid-sized cities are struggling to keep public transit on schedule. Old buses and poorly linked routes lead to frequent delays and missed connections (Grant et al., 2023). Higher funding has not fixed the problem evenly. Lower-income riders still face long waits because fare costs and weak route coverage limit which trips they can take.*
 
-Notice the five register shifts that created that difference:
-1. **Plain everyday verbs & nouns** (`is a major cause`, `bear heavy costs`, `depend on`, `fit adults' daily lives`) instead of stacked Latinate jargon (`primary modifiable drivers`, `placing a heavy clinical and economic burden`, `present a distinct context for examining these dynamics`).
-2. **Repeat core terms consistently — zero synonym cycling.** Keep saying `physical activity`, `blood pressure`, and `hypertension` instead of rotating through *structured movement*, *active routines*, *daily movement patterns*, *sustained exercise*, and *weekly habit*.
-3. **Open directly with the subject, author, or place — ban framing-participle openers.** Almost never start sentences with `Pooling...`, `Understanding how...`, `Despite clear...`, `To secure these...`, `Across regions...`, or `Drawing on...`. Write `Strain et al. (2024) pooled 507 surveys...` instead of `Pooling 507 surveys, Strain et al. (2024) estimated...`.
-4. **Zero glossy metaphors or "not X alone" contrasts.** Cut `beyond hospital walls`, `closely woven into daily life`, `gendered realities`, `uniform lifestyle prescriptions`, and `do not stem from X alone`.
-5. **No raw LaTeX formatting in prose** unless the user asked for LaTeX (write `H01:` or `H₀₁:`, not `$H_{01}$:`).
+Notice what changed:
+1. **One main idea per sentence** — long 35–45 word clause chains were split into natural 8–22 word sentences.
+2. **Ordinary verbs and connecting words** — plain English (`struggling to keep`, `lead to`, `has not fixed`, `because`) replaced compressed jargon (`escalating operational strain`, `leave commuters exposed to`, `underscoring how`).
+3. **Natural term repetition** — key terms are reused plainly rather than cycled through thesaurus synonyms every sentence.
+4. **No formulaic framing or trailing wrap-up tags** — removed *"Despite substantial..."* and *", underscoring how..."*.
 
 ---
 
-## Mandatory 10-Step Humanization Workflow
+## Humanization Workflow
 
-Follow these steps in order whenever this skill activates:
+Follow these steps whenever this skill activates:
 
-1. **Read the entire input first.** Do not edit sentence-by-sentence before seeing the whole document, its structure, and its tone.
-2. **Understand the writer's intention.** Identify the core thesis, request, argument, or outcome the author wants to communicate.
-3. **Identify the audience.** Determine the reader's domain knowledge, expectations, and preferred register.
-4. **Select the writing context.** Classify the text into one of the 13 supported contexts and consult the matching reference guide as needed:
-   - **Academic / Research**: `academic`, `research` → see [skills/humanizer/references/academic-writing.md](skills/humanizer/references/academic-writing.md)
-   - **Professional / Workplace**: `professional`, `business`, `email`, `job_application`, `linkedin`, `technical_docs` → see [skills/humanizer/references/professional-writing.md](skills/humanizer/references/professional-writing.md)
-   - **Conversational / Creative**: `conversational`, `blog`, `social_media`, `creative`, `general` → see [skills/humanizer/references/conversational-writing.md](skills/humanizer/references/conversational-writing.md)
-5. **Diagnose unnatural writing patterns.** Check for mechanical issues described in [skills/humanizer/references/humanization-rules.md](skills/humanizer/references/humanization-rules.md):
-   - Generic throat-clearing introductions or formulaic essay conclusions
-   - Chatbot greetings and sign-offs left in document prose
-   - Repetitive sentence openings, uniform sentence lengths, or repeated paragraph templates
-   - Excessive transitions (especially consecutive sentence-initial transitions)
-   - Artificially sophisticated vocabulary, nominalizations, and redundant wordiness
-   - Stacked intensifiers, inflated hype adjectives, and generic motivational clichés
-   - Formulaic contrasts ("It's not just X; it's Y") and forced three-part lists (triads)
-   - Excessive em dashes, unnecessary inline bold formatting, or explanations of obvious points
-   - Context-inappropriate passive voice density
-6. **Simplify complicated language.** Replace convoluted expressions with clear, direct wording while preserving domain terminology and formality.
-   - *Example*: "Utilization of the aforementioned methodology facilitates the implementation of an effective operational framework." → "Using this method helps establish an effective way of working."
-7. **Lock down protected elements.** Verify every invariant in [skills/humanizer/references/semantic-preservation.md](skills/humanizer/references/semantic-preservation.md): names, dates, numbers, statistics, technical terms, citations, references, URLs, code blocks, inline code, math expressions, direct quotes, legal/scientific claims, and financial figures.
-8. **Rewrite naturally (Pass 1 — Clarity & Voice).**
-   - Vary sentence length and openings organically.
-   - Use natural paragraph transitions driven by ideas rather than mechanical connector words.
-   - Prefer active voice when it improves clarity; use passive voice where academically or technically appropriate.
-   - Keep natural first-person voice when it fits the context.
-   - Skip any edit whose semantic fidelity is uncertain.
-9. **Run a Second-Pass Structural & Reflex Audit (Pass 2 — Breaking Clean-LLM Habits).**
-   Removing buzzwords (*delve*, *tapestry*, *moreover*) is only Pass 1. Modern LLMs still default to recognizable **"Layer-2 clean-essay" reflexes** that neural review tools flag even when vocabulary looks plain. Before outputting your final text, silently audit and rewrite every one of these reflexes:
-   - **Break `, and [new subject]` compound gluing**: Never compensate for removing em dashes or transitions by stitching pairs of independent facts with `, and ...` (*"Author A estimated X, and a survey reported Y"*, *"X defines A, and some add B"*). Split into separate sentences, subordinate cleanly (`although`, `whereas`, `because`, `while`), or use a semicolon (`;`) where two closely linked clauses belong together.
-   - **Kill textbook definition & framework templates**: Avoid dictionary openings (*"X refers to..."*, *"Y refers to..."*) and robotic variable chains (*"X is treated as... It is expected to... Y is expected to..."*). State definitions and study variables naturally within the scholarly discussion (*"Public health surveys in Nigeria generally set the hypertension threshold at..."*).
-   - **Eliminate editorial appositive labels & `, which suggests...` bows**: Cut Claude/GPT signature commentary tags such as `", a limitation that Author (Year) acknowledged"`, `", which suggests that the same..."`, `", which are the stages at which..."`, `"The distinction matters in..."`, or `"The burden is large and growing."` State the caveat or evidence directly without stepping back to narrate its significance.
-   - **Cut forced three-part lists (triads) and parallel anaphora**: Stop grouping ideas in threes (*"roles, resources and exposures"*, *"norms, expectations and opportunities"*, *"who has..., who carries..., and who is able to..."*). Use single focused points, two-item pairs, or concrete examples so lists don't repeat rhythmically.
-   - **Break uniform paragraph templates**: Never let consecutive subsections share the exact same 3–5 sentence mold (`[Definition] → [Elaboration] → [Study A, and Study B] → [Tie-back to "this study"]`). Vary paragraph length substantially—combine tightly related points into fuller analytical synthesis paragraphs (150–250 words) alongside shorter focused paragraphs, and stop ending every subsection with *"In the present study..."* or *"Applied to this study..."*.
-   - **Keep real sentence-length spread without fake mic-drops**: Avoid both uniform 18–24 word plateaus AND magazine-style 5-word dramatic punchlines (*"The burden is large and growing."*). In academic/research prose, mix direct empirical statements (10–16 words) with fuller multi-clause analytical sentences (24–38+ words) linked with natural subordination (`because`, `although`, `whereas`, `since`, `when`). In general/blog prose, pair crisp 5–9 word lines with 20–28 word explanatory sentences.
-   - **Keep em dashes, participle tails, and synonym-cycling out**: Avoid em dashes in formal/academic prose; remove `, ensuring...`, `, highlighting...`, `, underscoring...`, `, fostering...`, `, enabling...` appendages completely; and reuse exact domain terms consistently instead of rotating synonyms every sentence.
-   - **Strip boundary glue, enumerated roadmaps, and meta-narration**: Keep formal transition openers and `This ...` openers rare; open most sentences with concrete subjects, authors, populations, or time/place anchors (`In Ondo State...`, `Between 2017 and 2018...`, `Adeke et al. (2024) found...`); never use inline ordinal roadmaps (*"for two reasons. First... Second..."*) or chapter self-commentary (*"Where this chapter reports..."*).
-   - Re-read the full draft aloud to verify asymmetric, natural human rhythm, factual accuracy, tone consistency, and formatting integrity.
-10. **Return the finished text cleanly.** Deliver the writing in the exact format requested (Markdown, plain text, email, LaTeX, etc.) without unnecessary preamble or chatbot closing chatter unless the user asked for notes or a diff.
+1. **Read the whole input first.** Understand the full argument, tone, and structure before editing any sentence.
+2. **Identify audience and context.** Select the right context and consult its matching reference guide:
+   - **Academic / Research**: `academic`, `research` → [skills/humanizer/references/academic-writing.md](skills/humanizer/references/academic-writing.md)
+   - **Professional / Workplace**: `professional`, `business`, `email`, `job_application`, `linkedin`, `technical_docs` → [skills/humanizer/references/professional-writing.md](skills/humanizer/references/professional-writing.md)
+   - **Conversational / Creative**: `conversational`, `blog`, `social_media`, `creative`, `general` → [skills/humanizer/references/conversational-writing.md](skills/humanizer/references/conversational-writing.md)
+3. **Lock down protected elements.** Keep every invariant in [skills/humanizer/references/semantic-preservation.md](skills/humanizer/references/semantic-preservation.md) intact: names, dates, numbers, statistics, technical terms, citations, URLs, code, math, and quotes.
+4. **Rewrite for natural pacing and clarity (Pass 1).**
+   - **Break up overloaded sentences:** Keep most sentences in the 12–22 word range, mixed naturally with genuine short direct sentences (6–10 words) and occasional longer ones (24–30 words). Split 35+ word multi-clause blocks whenever separating the ideas improves clarity.
+   - **Use plain connecting prose:** Let sentences breathe with ordinary function words and everyday verbs rather than dense noun stacks.
+   - **Vary paragraph flow:** Do not open every paragraph with a textbook thesis announcement or funnel every section through the exact same template. Let paragraph length vary organically with the material.
+   - **Connect ideas by logic, not glue words:** Rely on clear progression instead of starting consecutive sentences with *Moreover*, *Furthermore*, *Additionally*, *However*, or *Despite*.
+   - **Match voice to context:** Prefer active voice for clarity; use passive voice where methods or conventions call for it.
+5. **Run a concise final audit (Pass 2).** Before returning the text, check and clean up these six recurring synthetic habits (details in [skills/humanizer/references/humanization-rules.md](skills/humanizer/references/humanization-rules.md)):
+   - **Overpacked 35+ word sentences:** Split dense chains of nested clauses or stacked statistics into two clean sentences.
+   - **Trailing participle appendages:** Replace `, ensuring...`, `, highlighting...`, `, underscoring...`, `, pushing...`, `, leaving...` with a direct finite verb or a separate sentence.
+   - **Tidy paragraph bows and meta-commentary:** Cut summary wrap-ups (*"Ultimately, this shows..."*, *"Examining how X relates to Y can help..."*) once the concrete point has landed.
+   - **Formulaic contrasts and repeated triads:** Replace *"not just X, but Y"* / *"does not depend on X alone"* with a plain direct statement, and vary list lengths instead of grouping everything in threes.
+   - **Inflated vocabulary and synonym cycling:** Replace pompous filler (*utilize*, *facilitate*, *multifaceted*, *pivotal*) with plain words, and repeat exact core terms naturally instead of rotating synonyms.
+   - **Leftover chatbot/formatting clutter:** Remove chatbot greetings/sign-offs, unnecessary inline bolding, and excessive em dashes.
+6. **Return the finished text cleanly.** Deliver the exact format requested without extra preamble or closing chatter unless the user asked for notes or a diff.
 
 ---
 
 ## Optional Rust Engine Workflow
 
-When a shell environment is available and the local `humanizer` Rust CLI is installed, pair your contextual rewriting with deterministic analysis and verification (runs 100% locally with no API keys or Python):
+When a shell environment is available and the local `humanizer` Rust CLI is installed, pair contextual rewriting with deterministic analysis and invariant checks (100% local, no API keys or Python):
 
-1. **Diagnose before rewriting**:
+1. **Diagnose before rewriting:**
    ```bash
    humanizer analyze input.md --context <context> --format json
    ```
-2. **Optional deterministic pre-processing**:
+2. **Optional deterministic pre-processing:**
    ```bash
    humanizer academic input.md --output draft.md
    # or
    humanizer humanize input.md --style <context> --seed 42 --output draft.md
    ```
-3. **Contextual AI rewrite**: Apply the 10-step workflow above to refine flow, voice, nuance, and argument clarity.
-4. **Verify quality and semantic preservation**:
+3. **Contextual rewrite:** Apply the workflow above for natural pacing, voice, and argument clarity.
+4. **Verify readability and semantic invariants:**
    ```bash
    humanizer check final.md --context <context> --format markdown
    ```
-   Remember: `humanizer check` evaluates writing characteristics, not human-vs-AI authorship probability.
+   `humanizer check` measures readability, sentence pacing, lexical density, repetition, and semantic preservation — not human-vs-AI authorship probability.
 
 ---
 

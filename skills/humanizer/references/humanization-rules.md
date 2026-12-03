@@ -1,10 +1,10 @@
 # Humanization Rules & Pattern Taxonomy
 
-This reference guides how to diagnose and resolve mechanical, robotic, or unnecessarily complex writing patterns **without** applying rigid word blacklists.
+This reference guides how to diagnose and resolve mechanical, compressed, or overly complex writing patterns **without** applying rigid word blacklists.
 
 ## 1. Simplifying Complex Language
 
-Prefer concrete verbs and direct phrasing over nominalizations and bureaucratic filler:
+Prefer concrete verbs and plain phrasing over nominalizations and bureaucratic filler:
 
 | Wordy / Stiff Pattern | Clearer Alternative | Keep Original When... |
 | :--- | :--- | :--- |
@@ -21,14 +21,15 @@ Prefer concrete verbs and direct phrasing over nominalizations and bureaucratic 
 
 **Rule of thumb:** Simplify syntax and filler, not domain knowledge. Preserve technical terms like *idempotent*, *confidence interval*, *eigenvalue*, or *indemnification* when the audience expects precision.
 
-## 2. Natural Sentence Construction & Rhythm
+## 2. Natural Sentence Pacing & Density
 
-- **Vary sentence lengths.** Avoid chains of 4+ sentences that all run 18–22 words. Mix brief direct statements (6–10 words) with fuller explanatory sentences (18–26 words).
-- **Vary sentence openings.** Do not open three consecutive sentences with "The system...", "Additionally, ...", or "This approach...".
-- **Avoid mechanical transition chains.** Ideas should connect logically without prefixing every sentence with *Moreover*, *Furthermore*, or *Additionally*.
+- **State one main point per sentence.** Split 35+ word clause-heavy sentences whenever breaking them apart makes the claim easier to follow.
+- **Vary sentence lengths organically.** Mix brief direct statements (6–10 words) with clear medium sentences (12–22 words) and occasional longer explanatory ones (24–30 words). Avoid running 4+ consecutive sentences at the exact same length.
+- **Let prose breathe with ordinary connecting words.** Over-compressed text strips out everyday verbs and function words (`that`, `when`, `for`, `there are`, `it is`, `many people`) in favor of dense noun stacks. Unpack stacked modifiers into plain clauses.
+- **Vary sentence and paragraph openings.** Do not open consecutive sentences with the same grammatical frame (`The system...`, `Additionally, ...`, `Despite ...`, `This approach...`).
 - **Match voice to clarity.**
-  - Use **active voice** when the actor matters or makes the sentence crisper ("The compiler rejects invalid lifetimes").
-  - Use **passive voice** when the object/process is the focus or the actor is unknown/secondary ("Samples were stored at −20 °C for 48 hours").
+  - Use **active voice** when naming the actor makes the point sharper (*"The compiler rejects invalid lifetimes"*).
+  - Use **passive voice** when the process or object is the focus (*"Samples were stored at −20 °C for 48 hours"*).
 
 ## 3. Configurable Pattern Diagnostics (Context-Sensitive)
 
@@ -36,26 +37,20 @@ Evaluate these 16 patterns in context rather than blindly deleting individual wo
 
 1. **Generic introductory statements**: *"In today's fast-paced world..."*, *"In the ever-evolving landscape of..."* → Cut and begin with the actual subject.
 2. **Chatbot greetings and closings**: *"Certainly! Here is..."*, *"I hope this helps!"* → Strip completely from standalone documents.
-3. **Unnecessary concluding sentences**: *"In conclusion, by embracing..."*, *"Only time will tell..."* → End with a concrete implication, decision, or next step.
-4. **Formulaic contrasts**: *"It's not just about X; it's about Y"* → State Y plainly, or explain the real distinction with evidence.
-5. **Forced three-part lists (triads)**: Repeated chains like *"speed, reliability, and scalability"* paired with *"clarity, precision, and elegance"* → Vary list lengths or replace abstract triads with concrete specifics.
-6. **Artificially sophisticated vocabulary**: Replacing plain verbs with ornate ones (*utilize*, *endeavor*, *ascertain*, *delve into*) without adding precision.
+3. **Tidy wrap-up conclusions**: *"In conclusion, by embracing..."*, *"Ultimately, this demonstrates..."*, *"Examining how X relates to Y can help..."* → End cleanly once the concrete point has landed.
+4. **Formulaic contrasts**: *"It's not just about X; it's about Y"* or *"does not depend on X alone"* → State the real point directly.
+5. **Forced three-part lists (triads)**: Repeating three-item groups in paragraph after paragraph → Vary list lengths or give one concrete example.
+6. **Artificially sophisticated vocabulary & synonym cycling**: Replacing plain verbs with ornate ones (*utilize*, *endeavor*, *delve into*) or rotating synonyms every sentence → Use plain words and repeat core terms naturally.
 7. **Stacked modifiers & intensifiers**: *"very unique"*, *"truly remarkable"*, *"absolutely essential"* → Keep the single strongest noun or adjective.
-8. **Excessive transitions**: Consecutive transition openers or >35% of sentences starting with formal connectors.
-9. **Repeated sentence openings & paragraph templates**: Every paragraph following the exact same "Topic sentence → 3 examples → mini-summary" mold.
-10. **Excessive passive voice**: High passive density in conversational, email, or executive prose where responsibility should be clear.
-11. **Generic motivational expressions**: *"unlock your full potential"*, *"embark on a journey"*, *"game-changer"*.
-12. **Inflated descriptions**: *"groundbreaking"*, *"revolutionary"*, *"unparalleled"*, *"rich tapestry"*, *"testament to"* used without supporting evidence.
-13. **Excessive em dashes**: More than ~1–1.5 em dashes per 100 words makes prose feel breathless; convert excess em dashes to commas, parentheses, or full stops.
+8. **Excessive transitions**: Consecutive sentence-initial transitions (*Moreover*, *Furthermore*, *Additionally*, *However*) → Let logical order carry the connection.
+9. **Repeated openings & uniform paragraph templates**: Consecutive paragraphs following the exact same thesis → 3 examples → summary mold → Vary structure and paragraph length organically.
+10. **Context-inappropriate passive voice**: Heavy passive phrasing in email, business, or conversational prose where responsibility should be clear.
+11. **Generic motivational clichés**: *"unlock your full potential"*, *"embark on a journey"*, *"game-changer"*.
+12. **Inflated hype adjectives**: *"groundbreaking"*, *"revolutionary"*, *"unparalleled"*, *"rich tapestry"*, *"testament to"* used without evidence.
+13. **Excessive em dashes**: Convert excess em dashes into commas, parentheses, or full stops—especially in formal and academic prose.
 14. **Unnecessary inline bold formatting**: Bolding routine phrases inside normal paragraphs or turning every bullet into **`**Concept:** Explanation`**.
-15. **Obvious meta-explanations**: *"Needless to say"*, *"It goes without saying"*, *"In other words, this simply means"*.
-16. **Redundant restatement**: Saying the same claim twice in adjacent sentences with slightly different synonyms.
-17. **Trailing participle consequence clauses**: Appending `, ensuring...`, `, highlighting...`, `, underscoring...`, `, fostering...`, `, showcasing...`, `, thereby enabling...` to the end of sentences → Break into two direct sentences or use a concrete finite verb.
-18. **Tidy paragraph wrap-up sentences**: Ending every paragraph with a bow (*"This ensures that..."*, *"Ultimately, this demonstrates..."*, *"By doing so, teams can..."*) → Cut the summary tail once the concrete point has landed.
-19. **Uniform paragraph & sentence-length symmetry**: 4+ consecutive sentences sitting within ±4 words of each other, or every paragraph matching the exact same 3–5 sentence "definition → elaboration → mini-summary" mold → Mix short and long sentences naturally and vary paragraph lengths substantially.
-20. **Compound `, and [clause]` stitching**: Replacing em dashes or transitions by gluing pairs of independent facts with `, and [subject + verb]` (`> 4` per 1,000 words) → Split into separate sentences, subordinate with `although`/`whereas`/`because`, or join closely related clauses with a semicolon (`;`).
-21. **Editorial appositive labels & `, which suggests/are...` commentary tails**: Tagging clauses with `, a limitation that...`, `, which suggests that...`, `, which are the stages at which...`, or dramatic 5-word punchlines (`"The burden is large and growing."`) → Fold the constraint or trend directly into concrete factual prose.
-22. **Textbook definition & variable chains**: Repeating `"X refers to..."`, `"Y refers to..."`, `"X is treated as..."`, `"It is expected to..."` → Integrate definitions and study variables naturally into disciplinary prose.
+15. **Obvious meta-explanations**: *"Needless to say"*, *"It goes without saying"*, *"Where this chapter reports..."*.
+16. **Trailing participle consequence clauses**: Appending `, ensuring...`, `, highlighting...`, `, underscoring...`, `, pushing...`, `, leaving...` to the end of sentences → Use a direct finite verb or a separate sentence.
 
 ## 4. When NOT to Rewrite
 

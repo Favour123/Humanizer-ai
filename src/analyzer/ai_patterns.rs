@@ -500,15 +500,15 @@ pub fn detect_patterns(
     if tokens.len() >= 120 {
         let avg_len = tokens.iter().map(|t| t.lower.len() as f64).sum::<f64>() / tokens.len() as f64;
         let long_pct = tokens.iter().filter(|t| t.lower.len() >= 8).count() as f64 * 100.0 / tokens.len() as f64;
-        if avg_len >= 5.95 && long_pct >= 34.0 {
+        if avg_len >= 5.75 && long_pct >= 30.0 {
             findings.push(PatternFinding {
                 category: PatternCategory::GlossyPolicyRegister,
                 severity: Severity::Medium,
                 matched_text: format!(
                     "mean word length {avg_len:.2} chars; {long_pct:.1}% words >=8 letters"
                 ),
-                message: "Dense abstract/Latinate register exceeds authentic plain academic baseline (~5.4 chars, ~26% long words).".to_string(),
-                suggestion: "Replace stacked Latinate modifiers and prestige abstractions with ordinary verbs and concrete domain nouns.".to_string(),
+                message: "Dense abstract/Latinate register exceeds plain academic readability (~5.2–5.4 chars, ~23–26% long words).".to_string(),
+                suggestion: "Replace stacked abstract modifiers and long nominalizations with ordinary verbs and plain connecting clauses.".to_string(),
             });
         }
     }

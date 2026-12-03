@@ -11,9 +11,10 @@ pub struct SentenceStructureReport {
     pub std_dev: f64,
     /// Coefficient of variation (`std_dev / mean_length`): higher indicates more varied rhythm.
     pub variation_coefficient: f64,
-    pub short_sentences: usize,  // <= 10 words
-    pub medium_sentences: usize, // 11..=22 words
-    pub long_sentences: usize,   // >= 23 words
+    pub short_sentences: usize,     // <= 10 words
+    pub medium_sentences: usize,    // 11..=22 words
+    pub long_sentences: usize,      // >= 23 words
+    pub very_long_sentences: usize, // >= 35 words
     /// Longest run of consecutive sentences whose lengths stay within ±4 words of each other.
     pub max_uniform_streak: usize,
     pub monotonous_rhythm: bool,
@@ -38,6 +39,7 @@ pub fn analyze_sentence_structure(text: &str) -> SentenceStructureReport {
             short_sentences: 0,
             medium_sentences: 0,
             long_sentences: 0,
+            very_long_sentences: 0,
             max_uniform_streak: 0,
             monotonous_rhythm: false,
         };
@@ -62,6 +64,7 @@ pub fn analyze_sentence_structure(text: &str) -> SentenceStructureReport {
     let mut short = 0usize;
     let mut medium = 0usize;
     let mut long = 0usize;
+    let mut very_long = 0usize;
     for &l in &lengths {
         if l <= 10 {
             short += 1;
@@ -69,6 +72,9 @@ pub fn analyze_sentence_structure(text: &str) -> SentenceStructureReport {
             medium += 1;
         } else {
             long += 1;
+            if l >= 35 {
+                very_long += 1;
+            }
         }
     }
 
@@ -96,6 +102,7 @@ pub fn analyze_sentence_structure(text: &str) -> SentenceStructureReport {
         short_sentences: short,
         medium_sentences: medium,
         long_sentences: long,
+        very_long_sentences: very_long,
         max_uniform_streak,
         monotonous_rhythm,
     }

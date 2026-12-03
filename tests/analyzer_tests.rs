@@ -174,3 +174,44 @@ Without local evidence, uniform lifestyle prescriptions fail to produce equitabl
     assert!(categories.contains(&PatternCategory::GlossyPolicyRegister));
     assert!(categories.contains(&PatternCategory::FramingParticipleOpeners));
 }
+
+#[test]
+fn flags_overpacked_very_long_sentences_and_low_function_word_density() {
+    let cfg = HumanizerConfig::default();
+
+    let dense = "\
+Cardiovascular epidemiological surveillance documenting metropolitan hypertensive morbidity across heterogeneous socioeconomic cohorts demonstrates persistent pharmacological non-adherence alongside escalating institutional hospitalisation expenditures, while contemporaneous regional outpatient registries record substantial untreated systolic elevations exceeding international clinical thresholds (Patel et al., 2022). \
+Longitudinal community-based behavioural assessments evaluating recreational aerobic participation among employed municipal residents identify compounding environmental obstacles including commercial gymnasium membership charges, congested arterial roadways, inadequate pedestrian lighting, and restrictive domestic scheduling expectations (Grant et al., 2023). \
+Comparative cross-sectional institutional audits evaluating municipal clinic interventions reveal persistent infrastructural bottlenecks affecting diagnostic screening reliability across peripheral healthcare facilities (Okeke et al., 2021). \
+Regional demographic analyses examining occupational sedentariness document progressive metabolic deterioration among commercial transport personnel across expanding semi-urban corridors (Mensah et al., 2024).";
+
+    let report = analyze_text(dense, WritingContext::Academic, &cfg);
+    assert!(
+        report.sentence_structure.very_long_sentences >= 2,
+        "Expected >=2 very long sentences, got {}",
+        report.sentence_structure.very_long_sentences
+    );
+    assert!(
+        report.readability.function_word_ratio < 0.35,
+        "Expected low function word ratio, got {}",
+        report.readability.function_word_ratio
+    );
+    assert!(
+        report.readability.long_word_ratio >= 0.30,
+        "Expected high long word ratio, got {}",
+        report.readability.long_word_ratio
+    );
+    assert!(
+        report.suggestions.iter().any(|s| s.contains("35+ words")),
+        "Expected 35+ words suggestion, got: {:?}",
+        report.suggestions
+    );
+    assert!(
+        report
+            .suggestions
+            .iter()
+            .any(|s| s.contains("Low function-word ratio")),
+        "Expected low function-word ratio suggestion, got: {:?}",
+        report.suggestions
+    );
+}
