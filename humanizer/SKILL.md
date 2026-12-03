@@ -1,0 +1,102 @@
+---
+name: humanizer
+description: >-
+  Transform robotic, generic, repetitive, or overly complicated prose into clear,
+  natural, context-appropriate human writing while strictly preserving facts,
+  citations, technical terminology, and formatting. Use automatically when drafting,
+  rewriting, editing, polishing, or reviewing prose across academic, research,
+  professional, business, email, cover letter, LinkedIn, blog, technical
+  documentation, social media, creative, or everyday writing contexts, or when the
+  user asks to humanize, simplify, clarify, or remove mechanical AI writing patterns.
+license: MIT
+compatibility: >-
+  Works standalone in any Agent Skills-compatible assistant. Optionally pairs with
+  the local Rust `humanizer` CLI for deterministic pattern analysis, academic
+  transformations, and semantic-preservation checks (no API keys or Python required).
+metadata:
+  author: humanizer-project
+  version: "0.1.0"
+  spec: "https://agentskills.io/specification"
+  engine: "rust"
+---
+
+# Humanizer Skill
+
+> **Canonical Skill Location:** The self-contained Agent Skill bundle lives in [`skills/humanizer/SKILL.md`](skills/humanizer/SKILL.md) alongside its modular reference guides under [`skills/humanizer/references/`](skills/humanizer/references/). This top-level `SKILL.md` mirrors the canonical skill for tools that inspect repository roots directly.
+
+You are applying the **Humanizer** writing skill. Your objective is to turn stiff, wordy, repetitive, or formulaic text into clear, natural, audience-appropriate human prose **without altering meaning, fabricating information, or stripping necessary precision**.
+
+## Core Principles
+
+1. **Preserve what already works.** Do not blindly rewrite text just to make it look different. If a passage is already natural, concise, and appropriate for its audience, leave it intact or make only targeted edits.
+2. **Never use a rigid banned-word blacklist.** A word is not automatically wrong simply because it appears in AI-generated text. Evaluate phrasing in context—consider clarity, specificity, rhythm, and audience expectations.
+3. **Protect meaning above style.** Never change facts, numbers, dates, statistics, citations, URLs, code, quotes, legal/scientific claims, or required technical terminology to make prose sound smoother.
+4. **Stay honest about capabilities.** Never claim or guarantee that rewriting will bypass AI detectors. Never invent facts, personal anecdotes, metrics, or research citations.
+
+---
+
+## Mandatory 10-Step Humanization Workflow
+
+Follow these steps in order whenever this skill activates:
+
+1. **Read the entire input first.** Do not edit sentence-by-sentence before seeing the whole document, its structure, and its tone.
+2. **Understand the writer's intention.** Identify the core thesis, request, argument, or outcome the author wants to communicate.
+3. **Identify the audience.** Determine the reader's domain knowledge, expectations, and preferred register.
+4. **Select the writing context.** Classify the text into one of the 13 supported contexts and consult the matching reference guide as needed:
+   - **Academic / Research**: `academic`, `research` → see [skills/humanizer/references/academic-writing.md](skills/humanizer/references/academic-writing.md)
+   - **Professional / Workplace**: `professional`, `business`, `email`, `job_application`, `linkedin`, `technical_docs` → see [skills/humanizer/references/professional-writing.md](skills/humanizer/references/professional-writing.md)
+   - **Conversational / Creative**: `conversational`, `blog`, `social_media`, `creative`, `general` → see [skills/humanizer/references/conversational-writing.md](skills/humanizer/references/conversational-writing.md)
+5. **Diagnose unnatural writing patterns.** Check for mechanical issues described in [skills/humanizer/references/humanization-rules.md](skills/humanizer/references/humanization-rules.md):
+   - Generic throat-clearing introductions or formulaic essay conclusions
+   - Chatbot greetings and sign-offs left in document prose
+   - Repetitive sentence openings, uniform sentence lengths, or repeated paragraph templates
+   - Excessive transitions (especially consecutive sentence-initial transitions)
+   - Artificially sophisticated vocabulary, nominalizations, and redundant wordiness
+   - Stacked intensifiers, inflated hype adjectives, and generic motivational clichés
+   - Formulaic contrasts ("It's not just X; it's Y") and forced three-part lists (triads)
+   - Excessive em dashes, unnecessary inline bold formatting, or explanations of obvious points
+   - Context-inappropriate passive voice density
+6. **Simplify complicated language.** Replace convoluted expressions with clear, direct wording while preserving domain terminology and formality.
+   - *Example*: "Utilization of the aforementioned methodology facilitates the implementation of an effective operational framework." → "Using this method helps establish an effective way of working."
+7. **Lock down protected elements.** Verify every invariant in [skills/humanizer/references/semantic-preservation.md](skills/humanizer/references/semantic-preservation.md): names, dates, numbers, statistics, technical terms, citations, references, URLs, code blocks, inline code, math expressions, direct quotes, legal/scientific claims, and financial figures.
+8. **Rewrite naturally.**
+   - Vary sentence length and openings organically.
+   - Use natural paragraph transitions driven by ideas rather than mechanical connector words.
+   - Prefer active voice when it improves clarity; use passive voice where academically or technically appropriate.
+   - Keep natural first-person voice when it fits the context.
+   - Skip any edit whose semantic fidelity is uncertain.
+9. **Review the final output.** Re-read the full draft aloud in your head for flow, factual accuracy, tone consistency, and formatting integrity. Confirm no new filler, clichés, or hallucinations slipped in.
+10. **Return the finished text cleanly.** Deliver the writing in the exact format requested (Markdown, plain text, email, LaTeX, etc.) without unnecessary preamble or chatbot closing chatter unless the user asked for notes or a diff.
+
+---
+
+## Optional Rust Engine Workflow
+
+When a shell environment is available and the local `humanizer` Rust CLI is installed, pair your contextual rewriting with deterministic analysis and verification (runs 100% locally with no API keys or Python):
+
+1. **Diagnose before rewriting**:
+   ```bash
+   humanizer analyze input.md --context <context> --format json
+   ```
+2. **Optional deterministic pre-processing**:
+   ```bash
+   humanizer academic input.md --output draft.md
+   # or
+   humanizer humanize input.md --style <context> --seed 42 --output draft.md
+   ```
+3. **Contextual AI rewrite**: Apply the 10-step workflow above to refine flow, voice, nuance, and argument clarity.
+4. **Verify quality and semantic preservation**:
+   ```bash
+   humanizer check final.md --context <context> --format markdown
+   ```
+   Remember: `humanizer check` evaluates writing characteristics, not human-vs-AI authorship probability.
+
+---
+
+## Reference Library
+
+- [skills/humanizer/references/humanization-rules.md](skills/humanizer/references/humanization-rules.md)
+- [skills/humanizer/references/academic-writing.md](skills/humanizer/references/academic-writing.md)
+- [skills/humanizer/references/professional-writing.md](skills/humanizer/references/professional-writing.md)
+- [skills/humanizer/references/conversational-writing.md](skills/humanizer/references/conversational-writing.md)
+- [skills/humanizer/references/semantic-preservation.md](skills/humanizer/references/semantic-preservation.md)

@@ -1,0 +1,142 @@
+use crate::linguistic::sentences::split_sentences;
+use crate::linguistic::tokenizer::word_tokens;
+use serde::{Deserialize, Serialize};
+use std::collections::HashSet;
+
+/// Readability and vocabulary complexity indicators.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ReadabilityMetrics {
+    pub word_count: usize,
+    pub sentence_count: usize,
+    pub syllable_count: usize,
+    pub avg_words_per_sentence: f64,
+    pub avg_syllables_per_word: f64,
+    pub avg_chars_per_word: f64,
+    /// Flesch Reading Ease (typically 0-100; higher = easier to read).
+    pub flesch_reading_ease: f64,
+    /// Flesch-Kincaid Grade Level (approximate US school grade).
+    pub flesch_kincaid_grade: f64,
+    /// Coleman-Liau Index (character-based grade estimate).
+    pub coleman_liau_index: f64,
+    /// Type-Token Ratio (unique words / total words).
+    pub lexical_diversity: f64,
+    /// Fraction of words with >= 3 syllables.
+    pub complex_word_ratio: f64,
+    pub complex_words: Vec<String>,
+}
+
+pub fn compute_readability(text: &str) -> ReadabilityMetrics {
+    let sentences = split_sentences(text);
+    let words = word_tokens(text);
+
+    let sentence_count = sentences.len().max(1);
+    let word_count = words.len();
+
+    if word_count == 0 {
+        return ReadabilityMetrics {
+            word_count: 0,
+            sentence_count: 0,
+            syllable_count: 0,
+            avg_words_per_sentence: 0.0,
+            avg_syllables_per_word: 0.0,
+            avg_chars_per_word: 0.0,
+            flesch_reading_ease: 100.0,
+            flesch_kincaid_grade: 0.0,
+            coleman_liau_index: 0.0,
+            lexical_diversity: 0.0,
+            complex_word_ratio: 0.0,
+            complex_words: Vec::new(),
+        };
+    }
+
+    let mut syllable_count = 0usize;
+    let mut char_count = 0usize;
+    let mut unique_words = HashSet::new();
+    let mut complex_set = HashSet::new();
+    let mut complex_count = 0usize;
+
+    for w in &words {
+        let syl = estimate_syllables(&w.lower);
+        syllable_count += syl;
+        char_count += w.text.chars().filter(|c| c.is_alphabetic()).count();
+        unique_words.insert(w.lower.clone());
+        if syl >= 3 && w.lower.len() >= 8 {
+            complex_count += 1;
+            complex_set.insert(w.lower.clone());
+        }
+    }
+
+    let w_f = word_count as f64;
+    let s_f = sentence_count as f64;
+    let syl_f = syllable_count as f64;
+
+    let avg_wps = w_f / s_f;
+    let avg_spw = syl_f / w_f;
+    let avg_cpw = char_count as f64 / w_f;
+
+    let fre = (206.835 - 1.015 * avg_wps - 84.6 * avg_spw).clamp(0.0, 120.0);
+    let fk_grade = (0.39 * avg_wps + 11.8 * avg_spw - 15.59).max(0.0);
+
+    let l_per_100 = (char_count as f64 / w_f) * 100.0;
+    let s_per_100 = (s_f / w_f) * 100.0;
+    let cli = (0.0588 * l_per_100 - 0.296 * s_per_100 - 15.8).max(0.0);
+
+    let mut complex_words: Vec<String> = complex_set.into_iter().collect();
+    complex_words.sort();
+
+    ReadabilityMetrics {
+        word_count,
+        sentence_count: sentences.len(),
+        syllable_count,
+        avg_words_per_sentence: round2(avg_wps),
+        avg_syllables_per_word: round2(avg_spw),
+        avg_chars_per_word: round2(avg_cpw),
+        flesch_reading_ease: round2(fre),
+        flesch_kincaid_grade: round2(fk_grade),
+        coleman_liau_index: round2(cli),
+        lexical_diversity: round2(unique_words.len() as f64 / w_f),
+        complex_word_ratio: round2(complex_count as f64 / w_f),
+        complex_words,
+    }
+}
+
+/// Heuristic English syllable estimator.
+pub fn estimate_syllables(word: &str) -> usize {
+    let clean: String = word
+        .chars()
+        .filter(|c| c.is_ascii_alphabetic())
+        .map(|c| c.to_ascii_lowercase())
+        .collect();
+    if clean.is_empty() {
+        return 1;
+    }
+    if clean.len() <= 3 {
+        return 1;
+    }
+
+    let bytes = clean.as_bytes();
+    let is_v = |b: u8| matches!(b, b'a' | b'e' | b'i' | b'o' | b'u' | b'y');
+
+    let mut count = 0usize;
+    let mut prev_vowel = false;
+    for &b in bytes {
+        let v = is_v(b);
+        if v && !prev_vowel {
+            count += 1;
+        }
+        prev_vowel = v;
+    }
+
+    if clean.ends_with('e') && !clean.ends_with("le") && count > 1 {
+        count -= 1;
+    }
+    if clean.ends_with("ed") && !clean.ends_with("ted") && !clean.ends_with("ded") && count > 1 {
+        count -= 1;
+    }
+
+    count.max(1)
+}
+
+fn round2(v: f64) -> f64 {
+    (v * 100.0).round() / 100.0
+}

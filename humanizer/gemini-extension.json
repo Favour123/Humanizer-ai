@@ -1,0 +1,5 @@
+{
+  "name": "humanizer",
+  "version": "0.1.0",
+  "description": "Transform stiff, repetitive, or overly complicated prose into clear, natural, context-appropriate human writing with strict semantic preservation and an optional local Rust engine."
+}

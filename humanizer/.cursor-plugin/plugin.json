@@ -1,0 +1,6 @@
+{
+  "name": "humanizer",
+  "version": "0.1.0",
+  "description": "Context-aware writing humanizer skill and optional Rust analysis engine for clear, natural, meaning-preserving prose.",
+  "license": "MIT"
+}

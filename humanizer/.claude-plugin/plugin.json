@@ -1,0 +1,17 @@
+{
+  "name": "humanizer",
+  "version": "0.1.0",
+  "description": "Transform robotic, generic, or overly complicated writing into clear, natural, context-appropriate human prose with strict semantic preservation and an optional local Rust analysis engine.",
+  "author": {
+    "name": "Humanizer Project"
+  },
+  "license": "MIT",
+  "keywords": [
+    "humanizer",
+    "writing",
+    "editing",
+    "academic-writing",
+    "agent-skill",
+    "rust"
+  ]
+}

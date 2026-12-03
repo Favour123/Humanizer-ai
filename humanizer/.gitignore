@@ -1,0 +1,10 @@
+# Rust build artifacts
+/target/
+
+# IDE & OS metadata
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

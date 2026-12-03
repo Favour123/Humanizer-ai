@@ -1,0 +1,61 @@
+# Humanizer Configuration File
+# See docs/CONFIGURATION.md for full details on every setting and context profile.
+
+[general]
+language = "en"
+preserve_meaning = true
+preserve_technical_terms = true
+preserve_citations = true
+preserve_quotes = true
+preserve_formatting = true
+seed = 42
+# Optional custom technical terms or domain vocabulary to protect from replacement.
+protected_terms = []
+
+[academic]
+expand_contractions = true
+add_transitions = false
+use_passive_voice = false
+replace_synonyms = false
+
+[transformations]
+passive_voice_probability = 0.20
+synonym_replacement_probability = 0.30
+academic_transition_probability = 0.30
+simplify_complex_phrases = true
+min_synonym_similarity = 0.55
+
+[quality]
+check_readability = true
+check_repetition = true
+check_semantic_consistency = true
+check_grammar = true
+
+[style]
+avoid_unnecessary_em_dashes = true
+avoid_forced_triads = true
+avoid_generic_introductions = true
+avoid_repetitive_conclusions = true
+avoid_chatbot_framing = true
+avoid_excessive_bold = true
+
+# Optional per-context overrides. Supported contexts:
+# academic, professional, conversational, business, email, job_application,
+# linkedin, blog, technical_docs, research, social_media, creative, general
+[contexts.academic]
+expand_contractions = true
+simplify_complex_phrases = true
+allow_contractions = false
+max_em_dashes_per_100_words = 0.5
+
+[contexts.conversational]
+expand_contractions = false
+simplify_complex_phrases = true
+allow_contractions = true
+max_em_dashes_per_100_words = 1.5
+
+[contexts.professional]
+expand_contractions = false
+simplify_complex_phrases = true
+allow_contractions = true
+max_em_dashes_per_100_words = 1.0

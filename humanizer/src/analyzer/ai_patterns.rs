@@ -1,0 +1,353 @@
+use crate::config::{HumanizerConfig, WritingContext};
+use crate::linguistic::morphology::is_past_participle;
+use crate::linguistic::sentences::{count_words, split_sentences};
+use crate::linguistic::tokenizer::word_tokens;
+use regex::Regex;
+use serde::{Deserialize, Serialize};
+use std::sync::LazyLock;
+
+/// Categories of writing patterns evaluated by the configurable rule engine.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PatternCategory {
+    GenericIntroduction,
+    ChatbotFraming,
+    RepetitiveConclusion,
+    FormulaicContrast,
+    ForcedTriad,
+    ArtificiallySophisticatedVocabulary,
+    UnnecessaryModifiers,
+    ExcessiveTransitions,
+    ExcessivePassiveVoice,
+    GenericMotivational,
+    InflatedDescription,
+    ExcessiveEmDashes,
+    UnnecessaryBoldFormatting,
+    ObviousExplanation,
+    RepetitiveSentenceOpening,
+    RepeatedParagraphStructure,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Severity {
+    Info,
+    Low,
+    Medium,
+    High,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PatternFinding {
+    pub category: PatternCategory,
+    pub severity: Severity,
+    pub matched_text: String,
+    pub message: String,
+    pub suggestion: String,
+}
+
+struct PhraseRule {
+    category: PatternCategory,
+    severity: Severity,
+    pattern: &'static str,
+    message: &'static str,
+    suggestion: &'static str,
+}
+
+const PHRASE_RULES: &[PhraseRule] = &[
+    PhraseRule {
+        category: PatternCategory::GenericIntroduction,
+        severity: Severity::Medium,
+        pattern: r"(?i)\b(in today's fast-paced world|in the ever-evolving landscape|in today's digital age|in an era where|in the modern world of|as we navigate the complexities of|it is important to note that|it is worth noting that|in this comprehensive guide)\b",
+        message: "Generic throat-clearing opening phrase detected.",
+        suggestion: "Start directly with your concrete claim, context, or main point.",
+    },
+    PhraseRule {
+        category: PatternCategory::ChatbotFraming,
+        severity: Severity::High,
+        pattern: r"(?i)(^\s*(certainly!|sure!|of course!|here is a |here's a |absolutely!|great question!)|\b(i hope this helps|let me know if you need anything else|feel free to ask if you have any questions|happy to help further)\b)",
+        message: "Conversational assistant greeting or closing left in prose.",
+        suggestion: "Remove assistant framing so the document stands on its own.",
+    },
+    PhraseRule {
+        category: PatternCategory::RepetitiveConclusion,
+        severity: Severity::Medium,
+        pattern: r"(?i)\b(in conclusion,|to sum up,|in summary,|ultimately, by embracing|only time will tell|the future looks bright|moving forward, it is clear that)\b",
+        message: "Formulaic concluding transition or wrap-up phrase.",
+        suggestion: "Close with a specific takeaway, implication, or next step instead of a stock summary opener.",
+    },
+    PhraseRule {
+        category: PatternCategory::FormulaicContrast,
+        severity: Severity::Medium,
+        pattern: r"(?i)\b(it(?:'s| is) not (?:just|merely|simply) (?:about )?[^.!?;]{3,60}[;,\-—]\s*it(?:'s| is) (?:also )?(?:about )?|not only [^.!?;]{3,60}, but also|more than just [^.!?;]{3,50}[—\-:]\s*it(?:'s| is))\b",
+        message: "Formulaic 'not just X, it's Y' rhetorical contrast.",
+        suggestion: "State the core point directly without relying on a canned contrast template.",
+    },
+    PhraseRule {
+        category: PatternCategory::GenericMotivational,
+        severity: Severity::Medium,
+        pattern: r"(?i)\b(unlock (?:your|its|the) full potential|embark on a journey|take it to the next level|pave the way for|game[- ]changer|bridge the gap between|stand the test of time)\b",
+        message: "Generic motivational cliché.",
+        suggestion: "Replace with concrete outcomes or specific actions.",
+    },
+    PhraseRule {
+        category: PatternCategory::InflatedDescription,
+        severity: Severity::Low,
+        pattern: r"(?i)\b(delve into|rich tapestry|testament to|ever-evolving|cutting-edge|groundbreaking|unparalleled|transformative power|seamless integration|pivotal role|vibrant ecosystem|beacon of)\b",
+        message: "Potentially inflated or promotional wording (context-dependent; verify whether concrete evidence supports it).",
+        suggestion: "Use specific, verifiable descriptors rather than broad hype adjectives.",
+    },
+    PhraseRule {
+        category: PatternCategory::ArtificiallySophisticatedVocabulary,
+        severity: Severity::Low,
+        pattern: r"(?i)\b(utilization of|aforementioned|facilitates the implementation|operational framework|in order to|due to the fact that|in light of the fact that|with regard to|pertaining to|endeavor to|ascertain whether|commence|terminate|subsequent to|prior to|a plethora of|a myriad of)\b",
+        message: "Unnecessarily wordy or stiff phrasing.",
+        suggestion: "Consider simpler, more direct wording that preserves the exact meaning.",
+    },
+    PhraseRule {
+        category: PatternCategory::UnnecessaryModifiers,
+        severity: Severity::Low,
+        pattern: r"(?i)\b(very unique|truly remarkable|deeply profound|extremely vital|absolutely essential|completely revolutionary|incredibly important|really very|basically essentially)\b",
+        message: "Redundant or stacked intensifiers/modifiers.",
+        suggestion: "Keep the single strongest word and cut redundant modifiers.",
+    },
+    PhraseRule {
+        category: PatternCategory::ObviousExplanation,
+        severity: Severity::Low,
+        pattern: r"(?i)\b(needless to say|it goes without saying|as everyone knows|as we all know|in other words, this simply means)\b",
+        message: "Filler statement introducing obvious or redundant explanation.",
+        suggestion: "Remove the meta-commentary and state the point plainly.",
+    },
+];
+
+static COMPILED_RULES: LazyLock<Vec<(&'static PhraseRule, Regex)>> = LazyLock::new(|| {
+    PHRASE_RULES
+        .iter()
+        .map(|r| (r, Regex::new(r.pattern).expect("valid pattern rule regex")))
+        .collect()
+});
+
+static RE_FORCED_TRIAD: LazyLock<Regex> = LazyLock::new(|| {
+    // Detect abstract three-part noun/adjective lists like "clarity, precision, and impact".
+    Regex::new(r"(?i)\b([a-z]{4,}),\s+([a-z]{4,}),\s+and\s+([a-z]{4,})\b").unwrap()
+});
+
+static RE_BOLD_SPAN: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\*\*[^*\n]{2,60}\*\*").unwrap());
+
+static TRANSITION_STARTERS: &[&str] = &[
+    "moreover",
+    "furthermore",
+    "additionally",
+    "however",
+    "therefore",
+    "consequently",
+    "nevertheless",
+    "nonetheless",
+    "hence",
+    "thus",
+    "similarly",
+    "in addition",
+    "in contrast",
+    "for instance",
+    "in particular",
+    "as a result",
+    "on the other hand",
+    "meanwhile",
+    "ultimately",
+];
+
+/// Run configurable writing-pattern detection across `text` with context-aware thresholds.
+pub fn detect_patterns(
+    text: &str,
+    context: WritingContext,
+    config: &HumanizerConfig,
+) -> Vec<PatternFinding> {
+    let mut findings = Vec::new();
+    let word_count = count_words(text).max(1);
+    let profile = config.effective_profile(context);
+
+    // 1. Phrase-level configurable rules (respecting style flags).
+    for (rule, re) in COMPILED_RULES.iter() {
+        if !is_category_enabled(rule.category, config) {
+            continue;
+        }
+        // In academic/research contexts, mildly formal words like "prior to" or "subsequent to"
+        // are softer advisory signals than in conversational prose.
+        for m in re.find_iter(text) {
+            findings.push(PatternFinding {
+                category: rule.category,
+                severity: rule.severity,
+                matched_text: m.as_str().to_string(),
+                message: rule.message.to_string(),
+                suggestion: rule.suggestion.to_string(),
+            });
+        }
+    }
+
+    // 2. Forced three-part lists (triads): only flag when repeated (>= 2) in short/medium text,
+    // because a single natural triad is fine!
+    if config.style.avoid_forced_triads {
+        let triads: Vec<String> = RE_FORCED_TRIAD
+            .find_iter(text)
+            .map(|m| m.as_str().to_string())
+            .collect();
+        let triad_threshold = if word_count < 180 { 2 } else { 3 };
+        if triads.len() >= triad_threshold {
+            findings.push(PatternFinding {
+                category: PatternCategory::ForcedTriad,
+                severity: Severity::Low,
+                matched_text: triads.join(" | "),
+                message: format!(
+                    "Detected {} three-part lists in {} words, which can make rhythm feel formulaic.",
+                    triads.len(),
+                    word_count
+                ),
+                suggestion: "Vary list lengths (two items, single focused claim, or concrete examples) instead of defaulting to three-part lists.".to_string(),
+            });
+        }
+    }
+
+    // 3. Excessive em dash usage (context-aware rate per 100 words).
+    if config.style.avoid_unnecessary_em_dashes {
+        let em_count = text.matches('—').count() + text.matches(" -- ").count();
+        let rate_per_100 = (em_count as f64) * 100.0 / (word_count as f64);
+        let max_rate = profile.max_em_dashes_per_100_words.unwrap_or(1.0);
+        if em_count >= 2 && rate_per_100 > max_rate {
+            findings.push(PatternFinding {
+                category: PatternCategory::ExcessiveEmDashes,
+                severity: Severity::Medium,
+                matched_text: format!("{em_count} em dashes ({rate_per_100:.1} per 100 words)"),
+                message: format!(
+                    "Em dash density ({rate_per_100:.1}/100 words) exceeds the {context} guideline ({max_rate:.1}/100 words)."
+                ),
+                suggestion: "Replace some em dashes with commas, parentheses, or separate sentences.".to_string(),
+            });
+        }
+    }
+
+    // 4. Unnecessary bold formatting in Markdown.
+    if config.style.avoid_excessive_bold {
+        let bold_count = RE_BOLD_SPAN.find_iter(text).count();
+        let bold_rate = (bold_count as f64) * 100.0 / (word_count as f64);
+        if bold_count >= 4 && bold_rate > 2.5 {
+            findings.push(PatternFinding {
+                category: PatternCategory::UnnecessaryBoldFormatting,
+                severity: Severity::Low,
+                matched_text: format!("{bold_count} bold spans"),
+                message: format!(
+                    "Frequent inline bold emphasis ({bold_count} spans; {bold_rate:.1} per 100 words)."
+                ),
+                suggestion: "Reserve bold text for headings or genuinely critical callouts rather than emphasizing routine phrases.".to_string(),
+            });
+        }
+    }
+
+    // 5. Excessive transitions (consecutive sentences or high ratio).
+    let sentences = split_sentences(text);
+    if sentences.len() >= 3 {
+        let mut transition_count = 0usize;
+        let mut consecutive_transitions = 0usize;
+        let mut max_consecutive = 0usize;
+
+        for s in &sentences {
+            let lower = s.text.trim_start().to_ascii_lowercase();
+            let starts_with_trans = TRANSITION_STARTERS
+                .iter()
+                .any(|&t| lower.starts_with(t) && lower[t.len()..].starts_with(|c: char| c == ',' || c == ' '));
+            if starts_with_trans {
+                transition_count += 1;
+                consecutive_transitions += 1;
+                max_consecutive = max_consecutive.max(consecutive_transitions);
+            } else {
+                consecutive_transitions = 0;
+            }
+        }
+
+        let ratio = transition_count as f64 / sentences.len() as f64;
+        if max_consecutive >= 2 || (transition_count >= 3 && ratio > 0.35) {
+            findings.push(PatternFinding {
+                category: PatternCategory::ExcessiveTransitions,
+                severity: Severity::Medium,
+                matched_text: format!(
+                    "{transition_count}/{} sentences begin with formal transitions (max consecutive: {max_consecutive})",
+                    sentences.len()
+                ),
+                message: "Heavy use of sentence-initial transition words creates mechanical pacing.".to_string(),
+                suggestion: "Let logical flow carry adjacent sentences and avoid consecutive transition openers.".to_string(),
+            });
+        }
+    }
+
+    // 6. Excessive passive voice (structural be-aux + past participle check, context-aware threshold).
+    let passive_sentences = count_passive_sentences(&sentences);
+    if sentences.len() >= 3 {
+        let passive_ratio = passive_sentences as f64 / sentences.len() as f64;
+        let threshold = match context {
+            WritingContext::Academic | WritingContext::Research => 0.55,
+            WritingContext::TechnicalDocs => 0.40,
+            _ => 0.30,
+        };
+        if passive_sentences >= 2 && passive_ratio > threshold {
+            findings.push(PatternFinding {
+                category: PatternCategory::ExcessivePassiveVoice,
+                severity: Severity::Medium,
+                matched_text: format!(
+                    "{passive_sentences}/{} sentences ({:.0}%)",
+                    sentences.len(),
+                    passive_ratio * 100.0
+                ),
+                message: format!(
+                    "Passive voice appears in {:.0}% of sentences (above {:.0}% target for {context}).",
+                    passive_ratio * 100.0,
+                    threshold * 100.0
+                ),
+                suggestion: "Prefer active voice where identifying the actor makes the sentence clearer.".to_string(),
+            });
+        }
+    }
+
+    findings
+}
+
+/// Detect whether a sentence contains a passive-voice verbal group (`be` auxiliary + optional adverb + past participle).
+pub fn is_passive_sentence(sentence: &str) -> bool {
+    let words = word_tokens(sentence);
+    let be_forms = ["am", "is", "are", "was", "were", "be", "been", "being"];
+
+    for i in 0..words.len() {
+        if be_forms.contains(&words[i].lower.as_str()) {
+            // Check next word or next+1 (allowing a single adverb like "was carefully conducted").
+            for offset in 1..=2 {
+                if let Some(next) = words.get(i + offset) {
+                    if offset == 1 && next.lower.ends_with("ly") {
+                        continue;
+                    }
+                    if is_past_participle(&next.lower) && next.lower != "been" {
+                        return true;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    false
+}
+
+pub fn count_passive_sentences(sentences: &[crate::linguistic::sentences::SentenceSpan]) -> usize {
+    sentences
+        .iter()
+        .filter(|s| is_passive_sentence(&s.text))
+        .count()
+}
+
+fn is_category_enabled(category: PatternCategory, config: &HumanizerConfig) -> bool {
+    match category {
+        PatternCategory::GenericIntroduction => config.style.avoid_generic_introductions,
+        PatternCategory::RepetitiveConclusion => config.style.avoid_repetitive_conclusions,
+        PatternCategory::ChatbotFraming => config.style.avoid_chatbot_framing,
+        PatternCategory::ForcedTriad => config.style.avoid_forced_triads,
+        PatternCategory::ExcessiveEmDashes => config.style.avoid_unnecessary_em_dashes,
+        PatternCategory::UnnecessaryBoldFormatting => config.style.avoid_excessive_bold,
+        _ => true,
+    }
+}

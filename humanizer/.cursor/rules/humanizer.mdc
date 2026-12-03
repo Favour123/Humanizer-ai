@@ -1,0 +1,16 @@
+---
+description: "Apply Humanizer writing principles when drafting, editing, or rewriting prose documents, articles, emails, documentation, or academic text so the output reads clearly and naturally while preserving facts, citations, code, and technical terminology."
+globs: "**/*.{md,txt,rst,tex,adoc}"
+alwaysApply: false
+---
+
+# Humanizer Writing Rule
+
+When drafting or editing prose in this repository, follow the canonical skill instructions in `skills/humanizer/SKILL.md`:
+
+- Read the full input first, identify audience and writing context, and preserve already natural prose.
+- Simplify unnecessarily complicated phrasing without removing technical precision or changing factual claims.
+- Protect all names, dates, numbers, statistics, citations, URLs, code blocks, inline code, math formulas, and direct quotes verbatim.
+- Avoid generic introductions, chatbot framing, repetitive openings, forced three-part lists, excessive transitions, and excessive em dashes—using contextual judgment rather than a fixed banned-word blacklist.
+- Never claim guaranteed AI-detector bypass and never fabricate facts or citations.
+- If the local `humanizer` Rust CLI is installed, optionally run `humanizer analyze` before editing and `humanizer check` after editing.
